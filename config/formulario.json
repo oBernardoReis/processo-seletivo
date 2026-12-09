@@ -1,0 +1,360 @@
+{
+  "_leiaMe": "Perguntas do formulário de inscrição, na ordem em que aparecem. O campo 'numero' vira a coluna Q1, Q2... da planilha e é usado pelo roteiro de entrevista, por isso evite renumerar no meio de uma edição. O campo 'papel' marca as perguntas que o sistema usa (e-mail, CPF, indicação etc.): não apague nem duplique um papel. Veja docs/MANUAL.md.",
+  "versao": 1,
+  "etapas": [
+    {
+      "id": "sobre-voce",
+      "titulo": "Sobre você",
+      "tituloCurto": "Sobre você",
+      "descricao": [
+        "Queremos conhecer um pouco mais sobre você, sua trajetória e seu momento de vida."
+      ],
+      "perguntas": [
+        {
+          "id": "q1",
+          "numero": 1,
+          "tipo": "email",
+          "papel": "email",
+          "rotulo": "E-mail",
+          "ajuda": "Vamos usar este e-mail para enviar a confirmação e as próximas comunicações do Processo Seletivo.",
+          "obrigatoria": true,
+          "autocompletar": "email",
+          "planilha": "E-mail"
+        },
+        {
+          "id": "q2",
+          "numero": 2,
+          "tipo": "texto",
+          "papel": "nome",
+          "rotulo": "Nome completo",
+          "obrigatoria": true,
+          "autocompletar": "name",
+          "planilha": "Nome completo"
+        },
+        {
+          "id": "q3",
+          "numero": 3,
+          "tipo": "telefone",
+          "papel": "whatsapp",
+          "rotulo": "Número de WhatsApp com DDD",
+          "obrigatoria": true,
+          "autocompletar": "tel-national",
+          "planilha": "WhatsApp"
+        },
+        {
+          "id": "q4",
+          "numero": 4,
+          "tipo": "data",
+          "papel": "nascimento",
+          "rotulo": "Data de nascimento",
+          "obrigatoria": true,
+          "autocompletar": "bday",
+          "planilha": "Data de nascimento"
+        },
+        {
+          "id": "responsavel_nome",
+          "numero": null,
+          "tipo": "texto",
+          "papel": "responsavelNome",
+          "rotulo": "Nome completo do responsável legal",
+          "ajuda": "Como você tem menos de 18 anos, informe o nome de um responsável legal.",
+          "obrigatoria": true,
+          "mostrarSe": { "menorDeIdade": true },
+          "planilha": "Responsável legal"
+        },
+        {
+          "id": "responsavel_whatsapp",
+          "numero": null,
+          "tipo": "telefone",
+          "papel": "responsavelWhatsapp",
+          "rotulo": "WhatsApp do responsável legal, com DDD",
+          "obrigatoria": true,
+          "mostrarSe": { "menorDeIdade": true },
+          "planilha": "WhatsApp do responsável"
+        },
+        {
+          "id": "q5",
+          "numero": 5,
+          "tipo": "cpf",
+          "papel": "cpf",
+          "rotulo": "CPF",
+          "ajuda": "Cada CPF pode fazer apenas uma inscrição.",
+          "obrigatoria": true,
+          "planilha": "CPF"
+        },
+        {
+          "id": "q6",
+          "numero": 6,
+          "tipo": "texto",
+          "rotulo": "Em qual cidade você reside atualmente?",
+          "obrigatoria": true,
+          "autocompletar": "address-level2",
+          "planilha": "Cidade"
+        },
+        {
+          "id": "q7",
+          "numero": 7,
+          "tipo": "escolha",
+          "rotulo": "Qual é a sua ocupação atual?",
+          "obrigatoria": true,
+          "opcoes": [
+            "Estudante do ensino fundamental",
+            "Estudante do ensino médio",
+            "Estudante de graduação",
+            "Estudante de pós-graduação",
+            "Estagiário",
+            "Profissional empregado",
+            "Profissional autônomo",
+            "Empreendedor"
+          ],
+          "permiteOutro": true,
+          "planilha": "Ocupação"
+        },
+        {
+          "id": "q8",
+          "numero": 8,
+          "tipo": "texto",
+          "rotulo": "Qual instituição de ensino você frequenta, caso esteja estudando?",
+          "obrigatoria": false,
+          "planilha": "Instituição de ensino"
+        },
+        {
+          "id": "q9",
+          "numero": 9,
+          "tipo": "texto",
+          "rotulo": "Qual curso, série ou período você está cursando e/ou em qual área profissional atua?",
+          "obrigatoria": true,
+          "planilha": "Curso, série ou área"
+        },
+        {
+          "id": "q10",
+          "numero": 10,
+          "tipo": "texto",
+          "rotulo": "Informe seu perfil no Instagram e/ou LinkedIn.",
+          "obrigatoria": true,
+          "planilha": "Instagram / LinkedIn"
+        }
+      ]
+    },
+    {
+      "id": "perfil",
+      "titulo": "Seu perfil e suas motivações",
+      "tituloCurto": "Perfil",
+      "descricao": [
+        "O IFL Jovem BH busca jovens comprometidos com seu desenvolvimento, capazes de assumir responsabilidades e dispostos a contribuir com o Instituto. Queremos conhecer suas motivações, experiências e perspectivas.",
+        "Responda às perguntas de maneira objetiva e autêntica. Não esperamos respostas prontas, mas respostas que representem quem você é."
+      ],
+      "perguntas": [
+        {
+          "id": "q11",
+          "numero": 11,
+          "tipo": "texto-longo",
+          "rotulo": "Por que você deseja fazer parte do IFL Jovem BH e como acredita que essa experiência pode contribuir para o seu desenvolvimento pessoal e profissional?",
+          "obrigatoria": true,
+          "planilha": "Por que deseja participar"
+        },
+        {
+          "id": "q12",
+          "numero": 12,
+          "tipo": "texto-longo",
+          "rotulo": "Com quais valores e princípios do IFL Jovem BH você mais se identifica e de que maneira eles se refletem nas suas escolhas e atitudes?",
+          "obrigatoria": true,
+          "planilha": "Valores e princípios"
+        },
+        {
+          "id": "q13",
+          "numero": 13,
+          "tipo": "escolha",
+          "rotulo": "Qual é a sua principal motivação para ingressar no IFL Jovem BH neste momento?",
+          "obrigatoria": true,
+          "opcoes": [
+            "Aprofundar meus conhecimentos sobre o liberalismo, seus princípios e a livre iniciativa.",
+            "Desenvolver minha capacidade de liderança e assumir novas responsabilidades.",
+            "Aprofundar meus conhecimentos sobre economia, política, empreendedorismo e sociedade.",
+            "Construir relacionamentos e ampliar minha rede de contatos.",
+            "Desenvolver competências profissionais e acessar novas oportunidades."
+          ],
+          "permiteOutro": true,
+          "planilha": "Principal motivação"
+        }
+      ]
+    },
+    {
+      "id": "conexao",
+      "titulo": "Sua conexão com o IFL",
+      "tituloCurto": "Conexão",
+      "descricao": [
+        "Queremos entender como você conheceu o Instituto e chegou até o nosso Processo Seletivo."
+      ],
+      "perguntas": [
+        {
+          "id": "q14",
+          "numero": 14,
+          "tipo": "escolha",
+          "rotulo": "Como você conheceu o IFL Jovem BH?",
+          "obrigatoria": true,
+          "opcoes": [
+            "Indicação de associado ou ex-associado",
+            "Indicação de conselheiro",
+            "Indicação de amigos ou familiares",
+            "Instagram",
+            "LinkedIn",
+            "Comunidade do WhatsApp",
+            "IFL Jovem Experience",
+            "Instituição de ensino"
+          ],
+          "permiteOutro": true,
+          "planilha": "Como conheceu"
+        },
+        {
+          "id": "q15",
+          "numero": 15,
+          "tipo": "texto",
+          "papel": "indicacao",
+          "rotulo": "Caso tenha recebido uma indicação para participar do Processo Seletivo, informe o nome completo da pessoa que o indicou.",
+          "obrigatoria": false,
+          "planilha": "Nome de quem indicou"
+        },
+        {
+          "id": "q16",
+          "numero": 16,
+          "tipo": "escolha",
+          "rotulo": "Você já faz parte da comunidade do IFL Jovem BH no WhatsApp?",
+          "obrigatoria": true,
+          "opcoes": ["Sim", "Não"],
+          "planilha": "Já está na comunidade"
+        }
+      ]
+    },
+    {
+      "id": "disponibilidade",
+      "titulo": "Disponibilidade e compromisso",
+      "tituloCurto": "Disponibilidade",
+      "descricao": [
+        "A formação oferecida pelo IFL Jovem BH exige participação ativa e comprometimento com as atividades do Instituto. Por isso, precisamos conhecer sua disponibilidade."
+      ],
+      "perguntas": [
+        {
+          "id": "q17",
+          "numero": 17,
+          "tipo": "escolha",
+          "rotulo": "Os encontros ordinários do IFL Jovem BH ocorrem às segundas-feiras, das 19h às 21h, além de atividades complementares ao longo do mês. Você possui disponibilidade para participar regularmente desses encontros?",
+          "obrigatoria": true,
+          "opcoes": [
+            "Sim, possuo disponibilidade regular.",
+            "Possuo disponibilidade, mas tenho algumas restrições.",
+            "Não possuo disponibilidade regular."
+          ],
+          "planilha": "Disponibilidade às segundas"
+        },
+        {
+          "id": "q18",
+          "numero": 18,
+          "tipo": "escolha",
+          "papel": "disponibilidade2fase",
+          "rotulo": "A segunda fase do Processo Seletivo será realizada nos dias 23 e 24 de janeiro de 2027. Cada candidato participará em apenas um desses dias, realizando o debate em grupo e a entrevista individual. Qual é a sua disponibilidade?",
+          "ajuda": "A data, o local e o horário de participação serão informados oportunamente aos candidatos convocados.",
+          "obrigatoria": true,
+          "opcoes": [
+            "Sábado, 23 de janeiro de 2027.",
+            "Domingo, 24 de janeiro de 2027.",
+            "Tenho disponibilidade em ambas as datas.",
+            "Não tenho disponibilidade em nenhuma das datas"
+          ],
+          "planilha": "Disponibilidade 2ª fase",
+          "resumo": [
+            { "rotulo": "Podem no sábado (sábado + ambas as datas)", "opcoes": [0, 2] },
+            { "rotulo": "Podem no domingo (domingo + ambas as datas)", "opcoes": [1, 2] }
+          ]
+        },
+        {
+          "id": "q19",
+          "numero": 19,
+          "tipo": "escolha",
+          "rotulo": "Em 27 de janeiro de 2027, será realizado um evento institucional de participação obrigatória para os candidatos que tenham participado da segunda fase do Processo Seletivo. Você possui disponibilidade para participar?",
+          "ajuda": "O evento tem como objetivo proporcionar uma experiência das atividades do IFL Jovem BH. O não comparecimento não implicará eliminação automática, mas a participação no evento constituirá critério de desempate na classificação final, conforme previsto no edital.",
+          "obrigatoria": true,
+          "opcoes": [
+            "Sim, possuo disponibilidade.",
+            "Não possuo disponibilidade."
+          ],
+          "planilha": "Disponibilidade evento 27/01"
+        }
+      ]
+    },
+    {
+      "id": "confirmacao",
+      "titulo": "Confirmação da inscrição",
+      "tituloCurto": "Confirmação",
+      "descricao": [
+        "Você está na última etapa da sua inscrição! Leia atentamente as informações abaixo antes de enviar suas respostas."
+      ],
+      "perguntas": [
+        {
+          "id": "pix",
+          "tipo": "pix",
+          "titulo": "Taxa de inscrição",
+          "texto": [
+            "Para confirmar sua inscrição no Processo Seletivo {edicao}, é necessário realizar o pagamento da taxa de inscrição no valor de {valorTaxa} ({valorTaxaPorExtenso}).",
+            "Após realizar o pagamento, anexe o respectivo comprovante no campo abaixo."
+          ],
+          "observacao": "O pagamento da taxa não garante a aprovação no Processo Seletivo ou o ingresso no IFL Jovem BH."
+        },
+        {
+          "id": "q20",
+          "numero": 20,
+          "tipo": "arquivo",
+          "papel": "comprovante",
+          "rotulo": "Comprovante de pagamento da taxa de inscrição",
+          "ajuda": "Anexe o print ou o PDF do comprovante do PIX (JPG, PNG ou PDF, até 10 MB).",
+          "obrigatoria": true,
+          "planilha": "Comprovante (arquivo)"
+        },
+        {
+          "id": "q21",
+          "numero": 21,
+          "tipo": "aceite",
+          "papel": "aceiteEdital",
+          "titulo": "Ciência e concordância com o Edital do Processo Seletivo",
+          "descricao": "Leia o Edital do Processo Seletivo IFL Jovem BH {edicao} antes de concluir sua inscrição.",
+          "rotulo": "Declaro que li e estou de acordo com as normas e condições estabelecidas no Edital do Processo Seletivo IFL Jovem BH {edicao}.",
+          "link": { "texto": "Ler o edital", "destino": "edital" },
+          "obrigatoria": true,
+          "planilha": "Aceite do edital"
+        },
+        {
+          "id": "q22",
+          "numero": 22,
+          "tipo": "aceite",
+          "papel": "aceiteDados",
+          "titulo": "Tratamento de dados pessoais",
+          "descricao": "Os dados pessoais fornecidos neste formulário serão tratados pelo IFL Jovem BH para fins de identificação, avaliação dos candidatos, comunicação, organização do Processo Seletivo e, quando aplicável, formalização do ingresso no Instituto, observadas as disposições da legislação de proteção de dados pessoais e do edital.",
+          "rotulo": "Declaro estar ciente das condições de tratamento dos meus dados pessoais para as finalidades relacionadas ao Processo Seletivo.",
+          "link": { "texto": "Ler o aviso de privacidade", "destino": "privacidade" },
+          "obrigatoria": true,
+          "planilha": "Ciência sobre dados pessoais"
+        },
+        {
+          "id": "q23",
+          "numero": 23,
+          "tipo": "aceite",
+          "papel": "aceiteComunicacoes",
+          "titulo": "Comunicações institucionais",
+          "rotulo": "Desejo receber informações sobre eventos, atividades e futuras oportunidades promovidas pelo IFL Jovem BH, independentemente do resultado do Processo Seletivo.",
+          "obrigatoria": false,
+          "planilha": "Aceita comunicações"
+        },
+        {
+          "id": "q24",
+          "numero": 24,
+          "tipo": "aceite",
+          "papel": "aceiteVeracidade",
+          "titulo": "Declaração de veracidade das informações",
+          "rotulo": "Declaro que as informações fornecidas neste formulário são verdadeiras e estou ciente de que a prestação de informações falsas poderá resultar na minha desclassificação do Processo Seletivo.",
+          "obrigatoria": true,
+          "planilha": "Declaração de veracidade"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Processo Seletivo 2027 · IFL Jovem BH</title>
+  <meta name="description" content="Inscrições, cronograma, etapas e edital do Processo Seletivo 2027 do IFL Jovem BH, o Instituto de Formação de Líderes de Belo Horizonte, para jovens de 14 a 24 anos.">
+  <meta name="theme-color" content="#162F42">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="IFL Jovem BH">
+  <meta property="og:title" content="Processo Seletivo 2027 · IFL Jovem BH">
+  <meta property="og:description" content="Jovens de 14 a 24 anos: conheça as etapas, o cronograma e faça sua inscrição no Processo Seletivo 2027 do IFL Jovem BH.">
+  <link rel="icon" type="image/png" href="assets/img/ifl-monograma.png">
+  <link rel="apple-touch-icon" href="assets/img/icone-app.png">
+  <link rel="stylesheet" href="assets/css/estilo.css">
+  <script src="assets/js/edicao.js" defer></script>
+</head>
+<body>
+  <!--
+    Página inicial do Processo Seletivo.
+    Datas, taxa, links e cronograma vêm de config/edicao.json: os elementos com
+    data-config são preenchidos automaticamente. O texto institucional pode ser
+    editado direto aqui.
+  -->
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container topo__conteudo">
+      <a class="topo__marca" href="./">
+        <img src="assets/img/logo-ifl-jovem-bh.png" alt="IFL Jovem BH: página inicial" width="151" height="46">
+      </a>
+      <nav class="topo__menu" aria-label="Seções da página">
+        <a href="#sobre">Sobre</a>
+        <a href="#cronograma">Cronograma</a>
+        <a href="#etapas">Etapas</a>
+        <a href="#como-se-inscrever">Como se inscrever</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <div class="topo__acoes">
+        <a class="topo__instagram" href="https://www.instagram.com/ifljovem.bh/" data-config-href="links.instagram" target="_blank" rel="noopener" aria-label="Instagram do IFL Jovem BH (abre em nova aba)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="botao botao--contorno" href="inscricao.html" data-mostrar-em="aberto">Inscreva-se</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ============ Abertura ============ -->
+    <section class="hero" aria-labelledby="titulo-hero">
+      <div class="container hero__grade">
+        <div>
+          <p class="sobretitulo">IFL Jovem Belo Horizonte</p>
+          <h1 id="titulo-hero">Processo Seletivo <em data-config="edicao">2027</em></h1>
+          <p class="hero__texto">Estamos em busca de jovens dispostos a aprender, contribuir e assumir responsabilidades. Se você se identifica com essa proposta, queremos conhecer você.</p>
+          <ul class="hero__fatos">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg>
+              <span>Jovens de <span data-config="publico.idadeMinima">14</span> a <span data-config="publico.idadeMaxima">24</span> anos</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+              <span>Inscrições até <span data-config="inscricoes.encerramento" data-formato="dia-mes">14 de janeiro</span></span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M2.5 10.5h19M6.5 15h4"/></svg>
+              <span>Taxa de <span data-config="taxa.valor" data-formato="moeda">R$ 50,00</span> por PIX</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Cartão que muda sozinho: em breve, inscrições abertas ou encerradas. -->
+        <div class="cartao-status" data-status-inscricoes>
+          <p class="cartao-status__rotulo">Inscrições</p>
+          <p class="cartao-status__titulo">De 20/12/2026 a 14/01/2027</p>
+          <p class="cartao-status__texto">Leia o edital e prepare-se para a inscrição.</p>
+          <a class="botao botao--dourado" href="inscricao.html">Acessar a inscrição</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Sobre ============ -->
+    <section class="secao" id="sobre" aria-labelledby="titulo-sobre">
+      <div class="container sobre">
+        <div>
+          <p class="sobretitulo">Quem somos</p>
+          <h2 id="titulo-sobre">Formação de jovens líderes em Belo Horizonte</h2>
+          <blockquote class="sobre__citacao">Mais do que adquirir conhecimento, fazer parte do IFL Jovem BH é assumir o compromisso com o próprio desenvolvimento, exercer a liderança e contribuir para a construção de uma sociedade mais livre, próspera e responsável.</blockquote>
+        </div>
+        <div class="texto-destaque">
+          <p>O Instituto de Formação de Líderes Jovem BH (IFL Jovem BH) é uma entidade civil sem fins lucrativos que tem como propósito a formação de jovens líderes fundamentada nos princípios do liberalismo, especialmente na liberdade individual, na responsabilidade, na livre iniciativa e no respeito à propriedade privada.</p>
+          <p>Nosso compromisso é preparar esses jovens para atuar de forma consciente e responsável nos âmbitos político, econômico e social.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ O que você vai encontrar ============ -->
+    <section class="secao secao--gelo" aria-labelledby="titulo-encontrar">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <p class="sobretitulo">A experiência</p>
+          <h2 id="titulo-encontrar">O que você vai encontrar no IFL Jovem BH</h2>
+        </div>
+        <ul class="grade grade--3 lista-limpa">
+          <li class="cartao">
+            <span class="cartao__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span>
+            <h3>Eventos semanais</h3>
+            <p>Encontros com profissionais e lideranças de destaque.</p>
+          </li>
+          <li class="cartao">
+            <span class="cartao__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1.2 6-1 9 1v13.5c-3-2-6-2.2-9-1z"/><path d="M21 5.5c-3-1.2-6-1-9 1v13.5c3-2 6-2.2 9-1z"/></svg></span>
+            <h3>Formação ampla</h3>
+            <p>Economia, empreendedorismo, mercado financeiro, comunicação, política, liderança, ética e filosofia.</p>
+          </li>
+          <li class="cartao">
+            <span class="cartao__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14.5h3"/></svg></span>
+            <h3>Encontros às segundas</h3>
+            <p>Encontros ordinários <span data-config="publico.encontros">às segundas-feiras, das 19h às 21h</span>.</p>
+          </li>
+          <li class="cartao">
+            <span class="cartao__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z"/><path d="M20 9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-.5v2.5L16 18h-3"/></svg></span>
+            <h3>Clubes do Livro e debates</h3>
+            <p>Clubes do Livro, debates, visitas empresariais e atividades complementares.</p>
+          </li>
+          <li class="cartao">
+            <span class="cartao__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h12l-2.5 4.5L17 13H5"/></svg></span>
+            <h3>Liderança na prática</h3>
+            <p>Desenvolvimento de competências de liderança, oratória e trabalho em equipe.</p>
+          </li>
+          <li class="cartao">
+            <span class="cartao__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5.5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.7 6.2 15.8M13.2 7.7l4.6 8.1M7.5 18h9"/></svg></span>
+            <h3>Convivência</h3>
+            <p>Convivência com jovens comprometidos com seu desenvolvimento pessoal e profissional.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ Quem pode participar ============ -->
+    <section class="secao secao--azul" aria-labelledby="titulo-quem">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <p class="sobretitulo">Requisitos</p>
+          <h2 id="titulo-quem">Quem pode participar</h2>
+          <p>Jovens de <span data-config="publico.idadeMinima">14</span> a <span data-config="publico.idadeMaxima">24</span> anos interessados em desenvolver seu potencial de liderança, ampliar seus conhecimentos e participar ativamente das atividades do Instituto.</p>
+        </div>
+        <div class="requisitos">
+          <div class="requisito">
+            <span class="requisito__valor"><span data-config="publico.idadeMinima">14</span> a <span data-config="publico.idadeMaxima">24</span> anos</span>
+            <p>Faixa de idade para se inscrever, conforme o edital.</p>
+          </div>
+          <div class="requisito">
+            <span class="requisito__valor">Segundas, 19h às 21h</span>
+            <p>Disponibilidade para os encontros ordinários, além das atividades complementares ao longo do mês.</p>
+          </div>
+          <div class="requisito">
+            <span class="requisito__valor" data-config="taxa.valor" data-formato="moeda">R$ 50,00</span>
+            <p>Taxa de inscrição, paga por PIX. A inscrição só é confirmada com o pagamento.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Cronograma ============ -->
+    <section class="secao" id="cronograma" aria-labelledby="titulo-cronograma">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <p class="sobretitulo">Datas</p>
+          <h2 id="titulo-cronograma">Cronograma</h2>
+          <p>Todas as datas seguem o horário de Brasília. Mudanças, se houver, serão comunicadas com antecedência.</p>
+        </div>
+        <!-- Preenchido automaticamente a partir de config/edicao.json (lista "cronograma"). -->
+        <ol class="linha-do-tempo" data-cronograma></ol>
+      </div>
+    </section>
+
+    <!-- ============ Etapas ============ -->
+    <section class="secao secao--gelo" id="etapas" aria-labelledby="titulo-etapas">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <p class="sobretitulo">Seleção</p>
+          <h2 id="titulo-etapas">Como funciona a seleção</h2>
+          <p>São duas fases, seguidas de um evento institucional com os candidatos.</p>
+        </div>
+        <ol class="grade grade--3 lista-limpa">
+          <li class="cartao fase">
+            <span class="fase__numero" aria-hidden="true">1</span>
+            <span class="fase__tipo">1ª fase · Online · Eliminatória</span>
+            <h3>Análise do formulário</h3>
+            <p>Avaliamos as informações e respostas do formulário, considerando seu perfil, suas motivações, sua disponibilidade e seu potencial de contribuição. A triagem e as convocações acontecem de <span data-config="datas.analise">15 a 19 de janeiro de 2027</span>.</p>
+          </li>
+          <li class="cartao fase">
+            <span class="fase__numero" aria-hidden="true">2</span>
+            <span class="fase__tipo">2ª fase · Presencial · Eliminatória e classificatória</span>
+            <h3>Debate em grupo e entrevista individual</h3>
+            <p>Os convocados participam das duas atividades no mesmo dia, em <span data-config="datas.segundaFase">23 ou 24 de janeiro de 2027</span>. Local e horário são informados na convocação. A preferência de data indicada no formulário é considerada na organização dos grupos, sem garantia de atendimento.</p>
+          </li>
+          <li class="cartao fase">
+            <span class="fase__numero" aria-hidden="true">3</span>
+            <span class="fase__tipo">Participação obrigatória</span>
+            <h3>Evento institucional</h3>
+            <p>Em <span data-config="datas.eventoInstitucional">27 de janeiro de 2027</span>, quem participou da segunda fase vive uma experiência das atividades do IFL Jovem BH. A ausência não elimina automaticamente, mas a participação é critério de desempate na classificação final.</p>
+          </li>
+        </ol>
+
+        <div class="bloco-preparo">
+          <div>
+            <h3>Critérios de avaliação</h3>
+            <p class="texto-suave">Observados de forma compatível com cada etapa:</p>
+            <ul class="lista-check">
+              <li>Clareza e coerência das respostas</li>
+              <li>Motivação e interesse em integrar o IFL Jovem</li>
+              <li>Alinhamento com os valores institucionais</li>
+              <li>Iniciativa, responsabilidade e potencial de liderança</li>
+              <li>Capacidade de argumentação, escuta, respeito e trabalho em equipe</li>
+              <li>Disponibilidade para participar das atividades</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Como se preparar para o debate</h3>
+            <p>No debate em grupo, vocês discutem uma situação fictícia para refletir sobre liberdade individual, responsabilidade, livre iniciativa e convivência em sociedade. Não é preciso ter estudado teoria liberal nem pesquisar nada antes: o importante é construir a sua própria análise.</p>
+            <p>Haverá um tempo de leitura individual antes do debate. Identifique o problema, compare alternativas, prepare seu argumento e escute os demais. Ao final, o grupo busca uma proposta conjunta, e divergências fundamentadas podem ser registradas.</p>
+          </div>
+        </div>
+
+        <div class="conceitos-bloco">
+          <h3>Conceitos úteis para o debate</h3>
+          <dl class="conceitos">
+            <div><dt>Liberdade individual</dt><dd>Possibilidade de escolher, respeitando direitos alheios.</dd></div>
+            <div><dt>Responsabilidade</dt><dd>Responder pelas próprias decisões.</dd></div>
+            <div><dt>Livre iniciativa</dt><dd>Liberdade de empreender.</dd></div>
+            <div><dt>Propriedade privada</dt><dd>Possibilidade de possuir e utilizar bens, respeitados direitos de terceiros e regras aplicáveis.</dd></div>
+            <div><dt>Concorrência</dt><dd>Disputa entre ofertantes.</dd></div>
+            <div><dt>Limites do poder estatal</dt><dd>Controles e regras sobre a atuação pública.</dd></div>
+            <div><dt>Custo de oportunidade</dt><dd>Aquilo de que se abre mão ao escolher.</dd></div>
+            <div><dt>Incentivos</dt><dd>Fatores que influenciam decisões.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Como se inscrever ============ -->
+    <section class="secao" id="como-se-inscrever" aria-labelledby="titulo-inscrever">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <p class="sobretitulo">Inscrição</p>
+          <h2 id="titulo-inscrever">Como se inscrever</h2>
+          <p>A inscrição é feita só pelo site, de <span data-config="inscricoes.abertura" data-formato="data-curta">20/12/2026</span> a <span data-config="inscricoes.encerramento" data-formato="data-curta">14/01/2027</span>. Reserve cerca de 20 minutos.</p>
+        </div>
+        <ol class="passos">
+          <li>
+            <h3>Leia o edital</h3>
+            <p>Ele traz as regras, as datas e os critérios de avaliação do Processo Seletivo.</p>
+          </li>
+          <li>
+            <h3>Preencha o formulário</h3>
+            <p>São 5 etapas, sobre você, suas motivações e sua disponibilidade. As respostas ficam salvas no aparelho enquanto você preenche.</p>
+          </li>
+          <li>
+            <h3>Pague a taxa por PIX</h3>
+            <p><span data-config="taxa.valor" data-formato="moeda">R$ 50,00</span> pela chave que aparece na última etapa. Depois, anexe o print ou o PDF do comprovante.</p>
+          </li>
+          <li>
+            <h3>Guarde seu número</h3>
+            <p>Ao enviar, você recebe o número da sua inscrição na tela e por e-mail.</p>
+          </li>
+        </ol>
+        <div class="edital-destaque">
+          <div>
+            <h3>Edital do Processo Seletivo <span data-config="edicao">2027</span></h3>
+            <p>A inscrição implica ciência e concordância com as normas do edital.</p>
+          </div>
+          <a class="botao botao--dourado" href="assets/docs/edital-processo-seletivo-ifl-jovem-bh-2027.pdf" data-config-href="links.edital" target="_blank" rel="noopener">
+            <svg class="botao__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            Baixar o edital (PDF)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Dúvidas ============ -->
+    <section class="secao secao--gelo" id="duvidas" aria-labelledby="titulo-duvidas">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <p class="sobretitulo">Perguntas frequentes</p>
+          <h2 id="titulo-duvidas">Dúvidas</h2>
+        </div>
+        <div class="duvidas">
+          <details>
+            <summary>Quem pode se inscrever?</summary>
+            <div><p>Jovens de <span data-config="publico.idadeMinima">14</span> a <span data-config="publico.idadeMaxima">24</span> anos, observadas as demais condições do edital. O formulário confere a idade pela data de nascimento.</p></div>
+          </details>
+          <details>
+            <summary>Quanto custa e como faço o pagamento?</summary>
+            <div><p>A taxa de inscrição é de <span data-config="taxa.valor" data-formato="moeda">R$ 50,00</span>, paga por PIX. A chave aparece na última etapa do formulário, onde você também anexa o comprovante. A inscrição só é confirmada com o pagamento, e o pagamento não garante a aprovação.</p></div>
+          </details>
+          <details>
+            <summary>Posso fazer mais de uma inscrição?</summary>
+            <div><p>Não. Cada CPF pode fazer uma única inscrição. Se precisar corrigir algum dado depois de enviar, fale com a organização pelo Instagram <a href="https://www.instagram.com/ifljovem.bh/" data-config-href="links.instagram" target="_blank" rel="noopener" data-config="links.instagramUsuario">@ifljovem.bh</a>.</p></div>
+          </details>
+          <details>
+            <summary>Preciso ter estudado liberalismo?</summary>
+            <div><p>Não. Buscamos jovens interessados em aprender e contribuir. No debate da segunda fase, você usa conceitos simples, apresentados nesta página, para construir a sua própria análise.</p></div>
+          </details>
+          <details>
+            <summary>Como vou saber se fui convocado para a segunda fase?</summary>
+            <div><p>As convocações, orientações e resultados são enviados pelos contatos informados no formulário. Confira se o e-mail e o WhatsApp estão corretos e acompanhe suas mensagens.</p></div>
+          </details>
+          <details>
+            <summary>E se eu não puder no dia 23 nem no dia 24 de janeiro?</summary>
+            <div><p>O formulário pergunta a sua disponibilidade para cada data. A preferência indicada é considerada na organização dos grupos, mas não há garantia de atendimento.</p></div>
+          </details>
+          <details>
+            <summary>O evento de 27 de janeiro é obrigatório?</summary>
+            <div><p>Sim, para quem participou da segunda fase. A ausência não elimina automaticamente, mas, em caso de empate na classificação final, tem preferência quem participou do evento.</p></div>
+          </details>
+          <details>
+            <summary>Sou menor de 18 anos. Posso participar?</summary>
+            <div><p>Sim, a partir dos 14 anos. O formulário pede o nome e o WhatsApp de um responsável legal. A formalização do ingresso e a participação nas atividades observam as autorizações dos responsáveis, quando aplicáveis.</p></div>
+          </details>
+          <details>
+            <summary>Quando sai o resultado?</summary>
+            <div><p>O resultado final será comunicado em <span data-config="datas.resultado">31 de janeiro de 2027</span>, pelos contatos informados no formulário. Quem não for aprovado recebe um retorno e é convidado a permanecer na comunidade do IFL Jovem BH.</p></div>
+          </details>
+          <details>
+            <summary>Como meus dados são tratados?</summary>
+            <div><p>Seus dados são usados apenas para o Processo Seletivo, conforme a Lei Geral de Proteção de Dados Pessoais (LGPD), e só a diretoria tem acesso. Veja os detalhes no <a href="privacidade.html">aviso de privacidade</a>.</p></div>
+          </details>
+          <details>
+            <summary>Ainda tenho dúvidas. Com quem falo?</summary>
+            <div>
+              <p>Mande uma mensagem para o Instagram <a href="https://www.instagram.com/ifljovem.bh/" data-config-href="links.instagram" target="_blank" rel="noopener" data-config="links.instagramUsuario">@ifljovem.bh</a><span data-ocultar-sem="links.comunidadeWhatsapp" hidden> ou entre no <a href="#" data-config-href="links.comunidadeWhatsapp" target="_blank" rel="noopener">grupo de dúvidas da nossa comunidade no WhatsApp</a></span>.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Chamada final ============ -->
+    <section class="secao secao--azul chamada" aria-labelledby="titulo-chamada">
+      <div class="container">
+        <div data-mostrar-em="aberto">
+          <h2 id="titulo-chamada">Pronto para fazer parte?</h2>
+          <p>As inscrições vão até <span data-config="inscricoes.encerramento" data-formato="data-longa">14 de janeiro de 2027</span>, às <span data-config="inscricoes.encerramento" data-formato="hora">23h59</span>.</p>
+          <a class="botao botao--dourado" href="inscricao.html">Fazer minha inscrição</a>
+        </div>
+        <div data-mostrar-em="antes" hidden>
+          <h2>As inscrições abrem em <span data-config="inscricoes.abertura" data-formato="dia-mes">20 de dezembro</span></h2>
+          <p>Siga o IFL Jovem BH no Instagram para não perder a abertura.</p>
+          <a class="botao botao--dourado" href="https://www.instagram.com/ifljovem.bh/" data-config-href="links.instagram" target="_blank" rel="noopener">Seguir <span data-config="links.instagramUsuario">@ifljovem.bh</span></a>
+        </div>
+        <div data-mostrar-em="encerrado" hidden>
+          <h2>Obrigado pelo interesse!</h2>
+          <p>As inscrições do Processo Seletivo <span data-config="edicao">2027</span> foram encerradas. Acompanhe as próximas etapas e as novidades do instituto no Instagram.</p>
+          <a class="botao botao--dourado" href="https://www.instagram.com/ifljovem.bh/" data-config-href="links.instagram" target="_blank" rel="noopener">Seguir <span data-config="links.instagramUsuario">@ifljovem.bh</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape__grade">
+        <div class="rodape__marca">
+          <img src="assets/img/logo-ifl-jovem-bh.png" alt="Instituto de Formação de Líderes Jovem BH" width="157" height="48">
+          <p>Entidade civil sem fins lucrativos dedicada à formação de jovens líderes em Belo Horizonte.</p>
+        </div>
+        <div>
+          <h2>Processo Seletivo</h2>
+          <ul>
+            <li><a href="inscricao.html">Inscrição</a></li>
+            <li><a href="#cronograma">Cronograma</a></li>
+            <li><a href="assets/docs/edital-processo-seletivo-ifl-jovem-bh-2027.pdf" data-config-href="links.edital" target="_blank" rel="noopener">Edital (PDF)</a></li>
+            <li><a href="privacidade.html">Aviso de privacidade</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Acompanhe</h2>
+          <a class="rodape__instagram" href="https://www.instagram.com/ifljovem.bh/" data-config-href="links.instagram" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+            <span data-config="links.instagramUsuario">@ifljovem.bh</span>
+          </a>
+          <p>Avisos do Processo Seletivo, eventos e a agenda do instituto.</p>
+        </div>
+      </div>
+      <p class="rodape__base">© <span data-ano-atual>2026</span> IFL Jovem BH. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ============ Modelos do cartão de situação ============ -->
+  <template id="modelo-status-antes">
+    <span class="selo selo--em-breve">Em breve</span>
+    <p class="cartao-status__rotulo">As inscrições abrem em</p>
+    <p class="cartao-status__titulo"><span data-config="inscricoes.abertura" data-formato="data-longa"></span>, às <span data-config="inscricoes.abertura" data-formato="hora"></span></p>
+    <div data-contagem="abertura"></div>
+    <a class="botao botao--azul" href="assets/docs/edital-processo-seletivo-ifl-jovem-bh-2027.pdf" data-config-href="links.edital" target="_blank" rel="noopener">Ler o edital</a>
+    <p class="cartao-status__nota">Horário de Brasília. Siga o <a href="https://www.instagram.com/ifljovem.bh/" data-config-href="links.instagram" target="_blank" rel="noopener" data-config="links.instagramUsuario">@ifljovem.bh</a> para receber os avisos.</p>
+  </template>
+
+  <template id="modelo-status-aberto">
+    <span class="selo selo--aberto">Inscrições abertas</span>
+    <p class="cartao-status__rotulo">Prazo final</p>
+    <p class="cartao-status__titulo"><span data-config="inscricoes.encerramento" data-formato="data-longa"></span>, às <span data-config="inscricoes.encerramento" data-formato="hora"></span></p>
+    <div data-contagem="encerramento"></div>
+    <a class="botao botao--dourado" href="inscricao.html">Fazer minha inscrição</a>
+    <p class="cartao-status__nota">Leva cerca de 20 minutos. Tenha em mãos o comprovante do PIX de <span data-config="taxa.valor" data-formato="moeda"></span>.</p>
+  </template>
+
+  <template id="modelo-status-encerrado">
+    <span class="selo selo--encerrado">Encerradas</span>
+    <p class="cartao-status__rotulo">Processo Seletivo <span data-config="edicao"></span></p>
+    <p class="cartao-status__titulo">As inscrições foram encerradas</p>
+    <p class="cartao-status__texto">Obrigado a todos que se inscreveram! Os próximos passos são comunicados pelos contatos informados no formulário. Resultado final em <span data-config="datas.resultado"></span>.</p>
+    <a class="botao botao--azul" href="https://www.instagram.com/ifljovem.bh/" data-config-href="links.instagram" target="_blank" rel="noopener">Seguir <span data-config="links.instagramUsuario"></span></a>
+  </template>
+</body>
+</html>

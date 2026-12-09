@@ -1,0 +1,80 @@
+{
+  "_leiaMe": "Configuração da edição do Processo Seletivo. Tudo o que muda de um ano para o outro fica aqui. Antes de alterar, leia docs/MANUAL.md. Datas com horário usam o fuso de Brasília (-03:00). No cronograma, inicio e fim (aaaa-mm-dd) servem para o site destacar a etapa atual.",
+  "edicao": 2027,
+  "inscricoes": {
+    "abertura": "2026-12-20T00:00:00-03:00",
+    "encerramento": "2027-01-14T23:59:59-03:00"
+  },
+  "datas": {
+    "analise": "15 a 19 de janeiro de 2027",
+    "segundaFase": "23 ou 24 de janeiro de 2027",
+    "eventoInstitucional": "27 de janeiro de 2027",
+    "resultado": "31 de janeiro de 2027",
+    "ingresso": "fevereiro de 2027"
+  },
+  "taxa": {
+    "valor": 50,
+    "valorPorExtenso": "cinquenta reais",
+    "chavePix": "financeiro.ifljovembh@iflbrasil.com.br",
+    "recebedor": ""
+  },
+  "publico": {
+    "idadeMinima": 14,
+    "idadeMaxima": 24,
+    "encontros": "às segundas-feiras, das 19h às 21h"
+  },
+  "links": {
+    "instagram": "https://www.instagram.com/ifljovem.bh/",
+    "instagramUsuario": "@ifljovem.bh",
+    "comunidadeWhatsapp": "https://docs.google.com/forms/d/e/1FAIpQLSfzUcgHG3Ox6ywrGf97qpJSE4VB7ljg7MfxXUmkM38mudFj-g/viewform",
+    "edital": "assets/docs/edital-processo-seletivo-ifl-jovem-bh-2027.pdf"
+  },
+  "contatoPrivacidade": "+55 31 2391-6490",
+  "api": {
+    "url": "https://script.google.com/macros/s/AKfycbxpk5ipW0T51LfYuftomxCkiO79AEJk_3O94xKX9dpSwRmDGeBtP7L9dOKdFc3-U-ef/exec"
+  },
+  "cronograma": [
+    {
+      "quando": "20/12/2026 a 14/01/2027",
+      "inicio": "2026-12-20",
+      "fim": "2027-01-14",
+      "etapa": "Inscrições",
+      "descricao": "Preenchimento do formulário on-line, com o pagamento da taxa e o envio do comprovante."
+    },
+    {
+      "quando": "15 a 19/01/2027",
+      "inicio": "2027-01-15",
+      "fim": "2027-01-19",
+      "etapa": "1ª fase · Análise dos formulários",
+      "descricao": "Análise das respostas e convocação dos candidatos selecionados para a segunda fase."
+    },
+    {
+      "quando": "23 ou 24/01/2027",
+      "inicio": "2027-01-23",
+      "fim": "2027-01-24",
+      "etapa": "2ª fase · Etapa presencial",
+      "descricao": "Debate em grupo e entrevista individual, realizados no mesmo dia."
+    },
+    {
+      "quando": "27/01/2027",
+      "inicio": "2027-01-27",
+      "fim": "2027-01-27",
+      "etapa": "Evento institucional",
+      "descricao": "Participação obrigatória para quem participou da segunda fase. A presença é critério de desempate."
+    },
+    {
+      "quando": "31/01/2027",
+      "inicio": "2027-01-31",
+      "fim": "2027-01-31",
+      "etapa": "Resultado final",
+      "descricao": "Divulgação do resultado pelos contatos informados no formulário."
+    },
+    {
+      "quando": "Fevereiro de 2027",
+      "inicio": "2027-02-01",
+      "fim": "2027-02-28",
+      "etapa": "Ingresso",
+      "descricao": "Formalização do ingresso e integração dos novos associados."
+    }
+  ]
+}
