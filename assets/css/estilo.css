@@ -623,7 +623,7 @@ textarea.entrada { min-height: 150px; resize: vertical; line-height: 1.55; }
 
 /* Quem somos: foto do grupo abaixo das duas colunas. */
 .foto-destaque { grid-column: 1 / -1; margin: 8px 0 0; border-radius: var(--raio); overflow: hidden; box-shadow: var(--sombra); }
-.foto-destaque img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: center 38%; }
+.foto-destaque img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: center 12%; }
 @media (max-width: 720px) { .foto-destaque img { aspect-ratio: 4 / 3; } }
 
 /* Cartões com foto: a foto ocupa o topo e o ícone fica sobre a borda dela. */
@@ -646,3 +646,37 @@ textarea.entrada { min-height: 150px; resize: vertical; line-height: 1.55; }
   -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, .3) 0%, rgba(0, 0, 0, .55) 45%, #000 85%);
   mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, .3) 0%, rgba(0, 0, 0, .55) 45%, #000 85%);
 }
+
+/* ---------- Inscrição pela comunidade ---------- */
+
+/* Barra logo abaixo do topo (fica fixa junto com ele): leva direto à comunidade do WhatsApp. */
+.barra-inscricao { display: block; background: var(--dourado-claro); color: var(--azul); text-decoration: none; font-size: .9375rem; font-weight: 600; }
+.barra-inscricao:hover { background: #E2B872; color: var(--azul); }
+.barra-inscricao__conteudo { display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 42px; padding-top: 8px; padding-bottom: 8px; text-align: center; }
+.barra-inscricao strong { font-weight: 800; }
+.barra-inscricao__acao { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; font-weight: 800; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+.barra-inscricao__acao svg { width: 18px; height: 18px; flex-shrink: 0; }
+@media (max-width: 720px) {
+  .barra-inscricao { font-size: .875rem; }
+  .barra-inscricao__extra,
+  .barra-inscricao__entrar { display: none; }
+  .barra-inscricao__conteudo { gap: 10px; }
+}
+html:has(.barra-inscricao:not([hidden])) { scroll-padding-top: calc(var(--altura-topo) + 58px); }
+
+/* Passo 2: link para a comunidade. */
+.passos__link { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-weight: 700; color: var(--dourado-escuro); }
+.passos__link:hover { color: var(--azul); }
+.passos__link svg { width: 18px; height: 18px; }
+
+/* Destaque da comunidade, antes do edital. */
+.edital-destaque--comunidade { background: var(--dourado-suave); color: var(--azul); }
+.edital-destaque--comunidade p { color: var(--texto-suave); }
+.edital-destaque + .edital-destaque { margin-top: 16px; }
+
+/* Cartão de situação com dois botões. */
+.cartao-status .botao + .botao { margin-top: 10px; }
+
+/* Chamada final: nota abaixo do botão. */
+.chamada .chamada__nota { margin: 18px auto 0; font-size: .9375rem; }
+.chamada__nota a { color: var(--dourado-claro); }

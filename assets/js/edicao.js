@@ -380,6 +380,15 @@
     faixa.setAttribute('role', 'status');
     faixa.appendChild(document.createTextNode(
       'Modo de teste: a inscrição está liberada e cada envio é gravado como TESTE na planilha. '));
+    /* Fora do modo de teste, o link do formulário só é divulgado na comunidade; aqui ele fica à mão. */
+    if (!/inscricao\.html$/.test(window.location.pathname)) {
+      var abrir = document.createElement('a');
+      abrir.className = 'botao botao--link';
+      abrir.href = 'inscricao.html';
+      abrir.textContent = 'Abrir o formulário';
+      faixa.appendChild(abrir);
+      faixa.appendChild(document.createTextNode(' · '));
+    }
     var sair = document.createElement('button');
     sair.type = 'button';
     sair.className = 'botao botao--link';
