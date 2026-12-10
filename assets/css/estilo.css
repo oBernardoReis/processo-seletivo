@@ -609,3 +609,40 @@ textarea.entrada { min-height: 150px; resize: vertical; line-height: 1.55; }
 
 .progresso--continuo .progresso__barra { width: 40%; animation: deslizar 1.4s ease-in-out infinite; }
 @keyframes deslizar { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+
+/* ---------- Fotos ---------- */
+
+/* Fundo da abertura e da chamada final: a foto fica sob o conteúdo, tingida de azul pela mesclagem. */
+.foto-fundo {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
+  object-fit: cover; object-position: center 40%;
+  opacity: .34; mix-blend-mode: luminosity; pointer-events: none;
+}
+.chamada { position: relative; overflow: hidden; }
+.chamada .container { position: relative; }
+
+/* Quem somos: foto do grupo abaixo das duas colunas. */
+.foto-destaque { grid-column: 1 / -1; margin: 8px 0 0; border-radius: var(--raio); overflow: hidden; box-shadow: var(--sombra); }
+.foto-destaque img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: center 38%; }
+@media (max-width: 720px) { .foto-destaque img { aspect-ratio: 4 / 3; } }
+
+/* Cartões com foto: a foto ocupa o topo e o ícone fica sobre a borda dela. */
+.cartao--foto { padding: 0 26px 26px; overflow: hidden; }
+.cartao__foto { width: calc(100% + 52px); max-width: none; margin: 0 -26px; aspect-ratio: 3 / 2; object-fit: cover; }
+.cartao--foto .cartao__icone { position: relative; margin-top: -24px; box-shadow: 0 0 0 4px var(--branco); }
+/* Na abertura o texto fica à esquerda: a foto vai sumindo desse lado (no celular, em cima). */
+.hero .foto-fundo {
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, .2) 0%, rgba(0, 0, 0, .55) 45%, #000 80%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, .2) 0%, rgba(0, 0, 0, .55) 45%, #000 80%);
+}
+@media (max-width: 920px) {
+  .hero .foto-fundo {
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .35) 0%, rgba(0, 0, 0, .6) 40%, #000 75%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, .35) 0%, rgba(0, 0, 0, .6) 40%, #000 75%);
+  }
+}
+/* Na chamada final o texto fica no centro: a foto aparece mais nas bordas. */
+.chamada .foto-fundo {
+  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, .3) 0%, rgba(0, 0, 0, .55) 45%, #000 85%);
+  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, .3) 0%, rgba(0, 0, 0, .55) 45%, #000 85%);
+}
