@@ -1,6 +1,6 @@
 {
   "_leiaMe": "Perguntas do formulário de inscrição, na ordem em que aparecem. O campo 'numero' vira a coluna Q1, Q2... da planilha e é usado pelo roteiro de entrevista, por isso evite renumerar no meio de uma edição. O campo 'papel' marca as perguntas que o sistema usa (e-mail, CPF, indicação etc.): não apague nem duplique um papel. Veja docs/MANUAL.md.",
-  "versao": 1,
+  "versao": 2,
   "etapas": [
     {
       "id": "sobre-voce",
@@ -50,27 +50,6 @@
           "obrigatoria": true,
           "autocompletar": "bday",
           "planilha": "Data de nascimento"
-        },
-        {
-          "id": "responsavel_nome",
-          "numero": null,
-          "tipo": "texto",
-          "papel": "responsavelNome",
-          "rotulo": "Nome completo do responsável legal",
-          "ajuda": "Como você tem menos de 18 anos, informe o nome de um responsável legal.",
-          "obrigatoria": true,
-          "mostrarSe": { "menorDeIdade": true },
-          "planilha": "Responsável legal"
-        },
-        {
-          "id": "responsavel_whatsapp",
-          "numero": null,
-          "tipo": "telefone",
-          "papel": "responsavelWhatsapp",
-          "rotulo": "WhatsApp do responsável legal, com DDD",
-          "obrigatoria": true,
-          "mostrarSe": { "menorDeIdade": true },
-          "planilha": "WhatsApp do responsável"
         },
         {
           "id": "q5",
