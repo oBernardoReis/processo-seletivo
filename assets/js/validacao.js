@@ -249,12 +249,43 @@
     return pergunta.tipo !== 'pix';
   }
 
+  /*
+   * Opções marcadas numa pergunta de várias respostas ("multipla"), sem repetir.
+   * Aceita também um texto só, como o rascunho de quando a pergunta tinha uma resposta.
+   */
+  function listaDeEscolhas(valor) {
+    var itens = Array.isArray(valor) ? valor : [valor];
+    var lista = [];
+    itens.forEach(function (item) {
+      var texto = limparTexto(item);
+      if (texto && lista.indexOf(texto) === -1) lista.push(texto);
+    });
+    return lista;
+  }
+
+  function ehOutro(pergunta, texto) {
+    return Boolean(pergunta.permiteOutro) && texto.indexOf(PREFIXO_OUTRO.trim()) === 0 && (pergunta.opcoes || []).indexOf(texto) === -1;
+  }
+
+  /* Confere uma opção marcada: uma das opções da pergunta ou "Outro: ..." com o texto da pessoa. */
+  function erroNaOpcao(pergunta, texto) {
+    if (ehOutro(pergunta, texto)) {
+      var outro = limparTexto(texto.slice(PREFIXO_OUTRO.trim().length));
+      if (!outro) return 'Escreva sua resposta no campo “Outro”.';
+      if (outro.length > LIMITE_OUTRO) return 'Use no máximo ' + LIMITE_OUTRO + ' caracteres.';
+      return '';
+    }
+    if ((pergunta.opcoes || []).indexOf(texto) === -1) return 'Escolha uma das opções.';
+    return '';
+  }
+
   /* ---------------- Validação de uma resposta ---------------- */
 
   /*
    * Devolve a mensagem de erro para mostrar ao candidato, ou '' se a resposta estiver certa.
    * Formato das respostas: texto para quase tudo, true/false para "aceite",
-   * e para "escolha" o texto da opção ou "Outro: ..." quando a pessoa escreve a própria resposta.
+   * e para "escolha" o texto da opção ou "Outro: ..." quando a pessoa escreve a própria resposta
+   * (nas de várias respostas, "multipla", uma lista desses textos).
    * O anexo (tipo "arquivo") é conferido à parte, em validarArquivo.
    */
   function validarResposta(pergunta, valor, contexto) {
@@ -267,18 +298,23 @@
       return '';
     }
 
+    if (tipo === 'escolha' && pergunta.multipla) {
+      var marcadas = listaDeEscolhas(valor);
+      if (!marcadas.length) return obrigatoria ? 'Marque ao menos uma opção.' : '';
+      var outros = 0;
+      for (var i = 0; i < marcadas.length; i++) {
+        var erro = erroNaOpcao(pergunta, marcadas[i]);
+        if (erro) return erro;
+        if (ehOutro(pergunta, marcadas[i])) outros++;
+      }
+      return outros > 1 ? 'Escolha uma das opções.' : '';
+    }
+
     var texto = limparTexto(valor);
 
     if (tipo === 'escolha') {
       if (!texto) return obrigatoria ? 'Escolha uma opção.' : '';
-      if (pergunta.permiteOutro && texto.indexOf(PREFIXO_OUTRO.trim()) === 0 && (pergunta.opcoes || []).indexOf(texto) === -1) {
-        var outro = limparTexto(texto.slice(PREFIXO_OUTRO.trim().length));
-        if (!outro) return 'Escreva sua resposta no campo “Outro”.';
-        if (outro.length > LIMITE_OUTRO) return 'Use no máximo ' + LIMITE_OUTRO + ' caracteres.';
-        return '';
-      }
-      if ((pergunta.opcoes || []).indexOf(texto) === -1) return 'Escolha uma das opções.';
-      return '';
+      return erroNaOpcao(pergunta, texto);
     }
 
     if (!texto) return obrigatoria ? 'Responda esta pergunta.' : '';
@@ -311,6 +347,14 @@
   function normalizarResposta(pergunta, valor) {
     var tipo = pergunta.tipo;
     if (tipo === 'aceite') return valor === true ? 'Sim' : 'Não';
+    if (tipo === 'escolha' && pergunta.multipla) {
+      /* Como o Google Forms grava caixas de seleção: "A, B", na ordem das opções, com "Outro" no fim. */
+      var marcadas = listaDeEscolhas(valor);
+      var opcoes = pergunta.opcoes || [];
+      var emOrdem = opcoes.filter(function (opcao) { return marcadas.indexOf(opcao) !== -1; });
+      marcadas.forEach(function (item) { if (opcoes.indexOf(item) === -1) emOrdem.push(item); });
+      return emOrdem.join(', ');
+    }
     var texto = limparTexto(valor);
     if (!texto) return '';
     if (tipo === 'email') return normalizarEmail(texto);
@@ -392,6 +436,7 @@
     montarContexto: montarContexto,
     perguntaVisivel: perguntaVisivel,
     perguntaRespondivel: perguntaRespondivel,
+    listaDeEscolhas: listaDeEscolhas,
     validarResposta: validarResposta,
     normalizarResposta: normalizarResposta,
     extensaoAceita: extensaoAceita,

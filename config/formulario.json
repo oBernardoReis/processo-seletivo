@@ -1,6 +1,6 @@
 {
   "_leiaMe": "Perguntas do formulário de inscrição, na ordem em que aparecem. O campo 'numero' vira a coluna Q1, Q2... da planilha e é usado pelo roteiro de entrevista, por isso evite renumerar no meio de uma edição. O campo 'papel' marca as perguntas que o sistema usa (e-mail, CPF, indicação etc.): não apague nem duplique um papel. Veja docs/MANUAL.md.",
-  "versao": 3,
+  "versao": 4,
   "etapas": [
     {
       "id": "sobre-voce",
@@ -26,7 +26,7 @@
           "numero": 2,
           "tipo": "texto",
           "papel": "nome",
-          "rotulo": "Nome completo",
+          "rotulo": "Nome completo:",
           "obrigatoria": true,
           "autocompletar": "name",
           "planilha": "Nome completo"
@@ -46,7 +46,7 @@
           "numero": 4,
           "tipo": "data",
           "papel": "nascimento",
-          "rotulo": "Data de nascimento",
+          "rotulo": "Data de nascimento:",
           "obrigatoria": true,
           "autocompletar": "bday",
           "planilha": "Data de nascimento"
@@ -86,6 +86,7 @@
             "Profissional autônomo",
             "Empreendedor"
           ],
+          "multipla": true,
           "permiteOutro": true,
           "planilha": "Ocupação"
         },
@@ -183,13 +184,14 @@
             "IFL Jovem Experience",
             "Instituição de ensino"
           ],
+          "multipla": true,
           "permiteOutro": true,
           "planilha": "Como conheceu"
         },
         {
           "id": "q15",
           "numero": 15,
-          "tipo": "texto",
+          "tipo": "texto-longo",
           "papel": "indicacao",
           "rotulo": "Caso tenha recebido uma indicação para participar do Processo Seletivo, informe o nome completo da pessoa que o indicou.",
           "obrigatoria": false,
@@ -203,6 +205,14 @@
           "obrigatoria": true,
           "opcoes": ["Sim", "Não"],
           "planilha": "Já está na comunidade"
+        },
+        {
+          "id": "eventos",
+          "numero": null,
+          "tipo": "texto-longo",
+          "rotulo": "Já participou de algum evento do IFL Jovem BH? Se sim, qual?",
+          "obrigatoria": false,
+          "planilha": "Já participou de eventos do IFL"
         }
       ]
     },
@@ -219,7 +229,7 @@
           "numero": 17,
           "tipo": "escolha",
           "rotulo": "Os encontros ordinários do IFL Jovem BH ocorrem às segundas-feiras, das 19h às 21h, além de atividades complementares ao longo do mês. Você possui disponibilidade para participar regularmente desses encontros?",
-          "obrigatoria": true,
+          "obrigatoria": false,
           "opcoes": [
             "Sim, possuo disponibilidade regular.",
             "Possuo disponibilidade, mas tenho algumas restrições.",
@@ -298,7 +308,7 @@
           "titulo": "Ciência e concordância com o Edital do Processo Seletivo",
           "descricao": "Leia o Edital do Processo Seletivo IFL Jovem BH {edicao} antes de concluir sua inscrição.",
           "rotulo": "Declaro que li e estou de acordo com as normas e condições estabelecidas no Edital do Processo Seletivo IFL Jovem BH {edicao}.",
-          "link": { "texto": "Ler o edital", "destino": "edital" },
+          "link": { "texto": "Clique para acessar o Edital", "destino": "edital" },
           "obrigatoria": true,
           "planilha": "Aceite do edital"
         },
@@ -321,7 +331,7 @@
           "papel": "aceiteComunicacoes",
           "titulo": "Comunicações institucionais",
           "rotulo": "Desejo receber informações sobre eventos, atividades e futuras oportunidades promovidas pelo IFL Jovem BH, independentemente do resultado do Processo Seletivo.",
-          "obrigatoria": false,
+          "obrigatoria": true,
           "planilha": "Aceita comunicações"
         },
         {

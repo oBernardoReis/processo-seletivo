@@ -415,18 +415,20 @@
     grupo.appendChild(legenda);
     if (apoio.ajuda) grupo.appendChild(apoio.ajuda);
 
+    /* Uma resposta: botões de opção. Várias ("multipla"): caixas de seleção, como no Google Forms. */
+    var tipoEntrada = pergunta.multipla ? 'checkbox' : 'radio';
     var opcoes = h('div', { class: 'opcoes' });
     (pergunta.opcoes || []).forEach(function (texto, indice) {
       var idOpcao = idBase + '-' + indice;
       opcoes.appendChild(h('label', { class: 'opcao', for: idOpcao }, [
-        h('input', { type: 'radio', id: idOpcao, name: pergunta.id, value: texto, 'data-pergunta': pergunta.id }),
+        h('input', { type: tipoEntrada, id: idOpcao, name: pergunta.id, value: texto, 'data-pergunta': pergunta.id }),
         h('span', { class: 'opcao__texto', text: texto })
       ]));
     });
     if (pergunta.permiteOutro) {
       var idOutro = idBase + '-outro';
       opcoes.appendChild(h('label', { class: 'opcao', for: idOutro }, [
-        h('input', { type: 'radio', id: idOutro, name: pergunta.id, value: VALOR_OUTRO, 'data-pergunta': pergunta.id }),
+        h('input', { type: tipoEntrada, id: idOutro, name: pergunta.id, value: VALOR_OUTRO, 'data-pergunta': pergunta.id }),
         h('span', { class: 'opcao__texto', text: 'Outro' })
       ]));
       opcoes.appendChild(h('div', { class: 'opcao__outro', 'data-caixa-outro': pergunta.id, hidden: true }, [
@@ -563,11 +565,13 @@
       return Boolean(caixa && caixa.checked);
     }
     if (pergunta.tipo === 'escolha') {
-      var marcado = form.querySelector('input[name="' + pergunta.id + '"]:checked');
-      if (!marcado) return '';
-      if (marcado.value !== VALOR_OUTRO) return marcado.value;
-      var outro = form.querySelector('[data-outro-de="' + pergunta.id + '"]');
-      return V.PREFIXO_OUTRO + (outro ? outro.value.trim() : '');
+      var marcadas = Array.prototype.map.call(form.querySelectorAll('input[name="' + pergunta.id + '"]:checked'), function (opcao) {
+        if (opcao.value !== VALOR_OUTRO) return opcao.value;
+        var outro = form.querySelector('[data-outro-de="' + pergunta.id + '"]');
+        return V.PREFIXO_OUTRO + (outro ? outro.value.trim() : '');
+      });
+      if (pergunta.multipla) return marcadas;
+      return marcadas.length ? marcadas[0] : '';
     }
     var campo = form.querySelector('[data-pergunta="' + pergunta.id + '"]');
     return campo ? campo.value : '';
@@ -581,20 +585,21 @@
       return;
     }
     if (pergunta.tipo === 'escolha') {
-      var texto = String(valor || '');
-      var radios = form.querySelectorAll('input[name="' + pergunta.id + '"]');
-      var encontrado = false;
-      Array.prototype.forEach.call(radios, function (radio) {
-        radio.checked = radio.value === texto;
-        if (radio.checked) encontrado = true;
-      });
+      /* Uma lista para as de várias respostas; um texto só também vale (rascunho antigo). */
+      var lista = V.listaDeEscolhas(valor);
+      if (!pergunta.multipla) lista = lista.slice(0, 1);
       var prefixo = V.PREFIXO_OUTRO.trim();
-      if (!encontrado && pergunta.permiteOutro && texto.indexOf(prefixo) === 0) {
-        var radioOutro = form.querySelector('input[name="' + pergunta.id + '"][value="' + VALOR_OUTRO + '"]');
-        var campoOutro = form.querySelector('[data-outro-de="' + pergunta.id + '"]');
-        if (radioOutro) radioOutro.checked = true;
-        if (campoOutro) campoOutro.value = texto.slice(prefixo.length).trim();
-      }
+      var textoOutro = null;
+      lista.forEach(function (item) {
+        if (pergunta.permiteOutro && (pergunta.opcoes || []).indexOf(item) === -1 && item.indexOf(prefixo) === 0) {
+          textoOutro = item.slice(prefixo.length).trim();
+        }
+      });
+      Array.prototype.forEach.call(form.querySelectorAll('input[name="' + pergunta.id + '"]'), function (opcao) {
+        opcao.checked = opcao.value === VALOR_OUTRO ? textoOutro !== null : lista.indexOf(opcao.value) !== -1;
+      });
+      var campoOutro = form.querySelector('[data-outro-de="' + pergunta.id + '"]');
+      if (campoOutro && textoOutro !== null) campoOutro.value = textoOutro;
       atualizarOutro(pergunta);
       return;
     }
@@ -630,8 +635,8 @@
   function atualizarOutro(pergunta) {
     var caixa = estado.el.form.querySelector('[data-caixa-outro="' + pergunta.id + '"]');
     if (!caixa) return;
-    var marcado = estado.el.form.querySelector('input[name="' + pergunta.id + '"]:checked');
-    caixa.hidden = !(marcado && marcado.value === VALOR_OUTRO);
+    var opcaoOutro = estado.el.form.querySelector('input[name="' + pergunta.id + '"][value="' + VALOR_OUTRO + '"]');
+    caixa.hidden = !(opcaoOutro && opcaoOutro.checked);
   }
 
   /* ---------------- Regras condicionais ---------------- */
@@ -908,7 +913,7 @@
   function temRespostas(respostas) {
     return Object.keys(respostas || {}).some(function (id) {
       var valor = respostas[id];
-      return valor === true || (typeof valor === 'string' && valor.trim() !== '');
+      return valor === true || (typeof valor === 'string' && valor.trim() !== '') || (Array.isArray(valor) && valor.length > 0);
     });
   }
 
