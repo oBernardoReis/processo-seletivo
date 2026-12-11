@@ -388,8 +388,31 @@ a:hover { color: var(--azul); }
 
 /* ---------- Página de inscrição ---------- */
 
-.pagina-inscricao { background: var(--gelo-claro); min-height: calc(100vh - var(--altura-topo)); padding: 40px 0 72px; }
-@media (max-width: 640px) { .pagina-inscricao { padding: 20px 0 48px; } }
+.pagina-inscricao { min-height: calc(100vh - var(--altura-topo)); padding: 44px 0 72px; }
+@media (max-width: 640px) { .pagina-inscricao { padding: 28px 0 48px; } }
+
+/*
+ * Foto no fundo da página inteira, tingida de azul como na abertura da página inicial.
+ * Ela fica parada enquanto o formulário rola por cima. É um elemento fixo, e não
+ * background-attachment: fixed, porque o Safari do iPhone ignora este último.
+ * Com z-index -1 ela fica atrás de tudo (faixas, topo e rodapé): por isso a <main> não tem fundo próprio.
+ */
+.fundo-inscricao {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(176, 127, 52, .22), transparent 42%),
+    var(--azul);
+}
+/*
+ * A foto é mais larga que a tela e a sobra fica à direita: assim o canto em que o painel do palco
+ * mostra "2026" nunca aparece, para não confundir com a edição. No celular aparece o meio da foto.
+ */
+.fundo-inscricao .foto-fundo { width: 122%; object-position: center 40%; }
+.titulo-inscricao { text-align: center; color: var(--branco); margin-bottom: 28px; }
+.titulo-inscricao .sobretitulo { color: var(--dourado-claro); margin-bottom: 8px; }
+.titulo-inscricao__texto { margin: 0; font-size: clamp(1.75rem, 4.6vw, 2.75rem); font-weight: 800; line-height: 1.15; letter-spacing: -.015em; }
+.titulo-inscricao__texto em { font-style: normal; color: var(--dourado-claro); }
+@media (max-width: 640px) { .titulo-inscricao { margin-bottom: 20px; } }
 
 .cartao-formulario { background: var(--branco); border-radius: var(--raio); box-shadow: var(--sombra); padding: 40px; }
 @media (max-width: 640px) { .cartao-formulario { padding: 24px 20px; border-radius: 10px; } }

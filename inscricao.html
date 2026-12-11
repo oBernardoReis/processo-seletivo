@@ -46,7 +46,15 @@
   </header>
 
   <main id="conteudo" class="pagina-inscricao">
+    <!-- Foto de fundo da página inteira, tingida de azul como na abertura da página inicial. O formulário rola por cima dela. -->
+    <div class="fundo-inscricao" aria-hidden="true">
+      <img class="foto-fundo" src="assets/img/fotos/chamada.jpg" alt="" width="1080" height="720" decoding="async">
+    </div>
     <div class="container container--estreito">
+      <div class="titulo-inscricao">
+        <p class="sobretitulo">IFL Jovem BH</p>
+        <p class="titulo-inscricao__texto">Processo Seletivo <em data-config="edicao">2027</em></p>
+      </div>
       <div class="cartao-formulario" id="area-inscricao" tabindex="-1">
         <div class="tela" role="status">
           <span class="carregando" aria-hidden="true"></span>
@@ -120,7 +128,6 @@
   <!-- ============ Formulário ============ -->
   <template id="modelo-formulario">
     <div class="cabecalho-inscricao">
-      <p class="sobretitulo">Processo Seletivo <span data-config="edicao"></span></p>
       <h1>Inscrição</h1>
       <p>As perguntas com <span class="obrigatorio" aria-hidden="true">*</span> são obrigatórias. Suas respostas ficam salvas neste aparelho até o envio.</p>
       <ol class="etapas" data-etapas aria-label="Etapas da inscrição"></ol>
