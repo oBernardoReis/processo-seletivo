@@ -1,6 +1,6 @@
 {
   "_leiaMe": "Perguntas do formulário de inscrição, na ordem em que aparecem. O campo 'numero' vira a coluna Q1, Q2... da planilha e é usado pelo roteiro de entrevista, por isso evite renumerar no meio de uma edição. O campo 'papel' marca as perguntas que o sistema usa (e-mail, CPF, indicação etc.): não apague nem duplique um papel. Veja docs/MANUAL.md.",
-  "versao": 2,
+  "versao": 3,
   "etapas": [
     {
       "id": "sobre-voce",
@@ -120,8 +120,9 @@
       "titulo": "Seu perfil e suas motivações",
       "tituloCurto": "Perfil",
       "descricao": [
-        "O IFL Jovem BH busca jovens comprometidos com seu desenvolvimento, capazes de assumir responsabilidades e dispostos a contribuir com o Instituto. Queremos conhecer suas motivações, experiências e perspectivas.",
-        "Responda às perguntas de maneira objetiva e autêntica. Não esperamos respostas prontas, mas respostas que representem quem você é."
+        "O IFL Jovem BH é um instituto de formação de lideranças fundamentado nos princípios do liberalismo, especialmente na liberdade individual, na responsabilidade individual, na propriedade privada, na livre iniciativa e no Estado de Direito.",
+        "Buscamos jovens comprometidos com seu desenvolvimento, capazes de assumir responsabilidades, abertos ao diálogo e dispostos a contribuir ativamente com o Instituto. Queremos conhecer suas motivações, experiências, perspectivas e sua identificação com os princípios que orientam nossa atuação.",
+        "Responda às perguntas de maneira objetiva e autêntica. Não esperamos respostas prontas, mas respostas que representem quem você é, aquilo em que acredita e como seus valores se refletem em suas escolhas e atitudes."
       ],
       "perguntas": [
         {
@@ -277,7 +278,7 @@
             "Para confirmar sua inscrição no Processo Seletivo {edicao}, é necessário realizar o pagamento da taxa de inscrição no valor de {valorTaxa} ({valorTaxaPorExtenso}).",
             "Após realizar o pagamento, anexe o respectivo comprovante no campo abaixo."
           ],
-          "observacao": "O pagamento da taxa não garante a aprovação no Processo Seletivo ou o ingresso no IFL Jovem BH."
+          "observacao": "O pagamento da taxa não garante a aprovação no Processo Seletivo ou o ingresso no IFL Jovem BH. As condições de pagamento e restituição estão previstas no edital."
         },
         {
           "id": "q20",
