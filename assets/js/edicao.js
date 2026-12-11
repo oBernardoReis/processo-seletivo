@@ -38,7 +38,18 @@
   }
 
   function carregarEdicao() {
-    return carregarJSON('config/edicao.json');
+    return carregarJSON('config/edicao.json').then(prepararEdicao);
+  }
+
+  /*
+   * Os botões "Entrar na comunidade" (data-config-href="links.comunidade") abrem o formulário
+   * da comunidade no site (links.comunidadeSite) ou, se ele estiver vazio, o Google Forms
+   * (links.comunidadeWhatsapp).
+   */
+  function prepararEdicao(edicao) {
+    var links = edicao.links || (edicao.links = {});
+    links.comunidade = links.comunidadeSite || links.comunidadeWhatsapp || '';
+    return edicao;
   }
 
   function parametro(nome) {
@@ -201,16 +212,28 @@
       elemento.textContent = formato ? formato(valor) : String(valor);
     });
     raiz.querySelectorAll('[data-config-href]').forEach(function (elemento) {
-      var valor = obter(edicao, elemento.getAttribute('data-config-href'));
+      var caminho = elemento.getAttribute('data-config-href');
+      var valor = obter(edicao, caminho);
       if (!valor) {
         if (elemento.hasAttribute('data-ocultar-vazio')) elemento.hidden = true;
         return;
       }
       elemento.setAttribute('href', valor);
+      if (caminho === 'links.comunidade' && !/^[a-z][a-z0-9+.-]*:/i.test(valor)) abrirNaMesmaAba(elemento);
     });
     raiz.querySelectorAll('[data-ocultar-sem]').forEach(function (elemento) {
       var valor = obter(edicao, elemento.getAttribute('data-ocultar-sem'));
       elemento.hidden = !valor;
+    });
+  }
+
+  /* Página do próprio site: abre na mesma aba, sem o aviso "(abre em nova aba)" dos leitores de tela. */
+  function abrirNaMesmaAba(elemento) {
+    elemento.removeAttribute('target');
+    elemento.removeAttribute('rel');
+    elemento.querySelectorAll('.oculto-visualmente').forEach(function (aviso) {
+      aviso.textContent = aviso.textContent.replace(/\s*\(abre em nova aba\)/, '');
+      if (!aviso.textContent.trim()) aviso.remove();
     });
   }
 

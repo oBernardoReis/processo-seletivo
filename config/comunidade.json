@@ -1,0 +1,63 @@
+{
+  "_leiaMe": "Cópia das perguntas do Google Forms da comunidade, feita por \"npm run comunidade\". Não edite à mão: mude o Google Forms e rode o comando de novo. Detalhes em docs/MANUAL.md.",
+  "formulario": "https://docs.google.com/forms/d/e/1FAIpQLSfzUcgHG3Ox6ywrGf97qpJSE4VB7ljg7MfxXUmkM38mudFj-g/viewform",
+  "assinatura": "dac141e2",
+  "titulo": "IFL Jovem BH – Entre na comunidade e inscreva-se no Processo Seletivo",
+  "descricao": "Preencha este formulário para entrar na comunidade do WhatsApp do IFL Jovem BH, um ecossistema de jovens líderes de Belo Horizonte.\nPor lá, você terá acesso ao link de inscrição para o Processo Seletivo 2027, além de informações sobre o Instituto, nossos eventos e oportunidades.\nFaça parte dessa comunidade!",
+  "perguntas": [
+    {
+      "id": "email",
+      "entrada": "emailAddress",
+      "tipo": "email",
+      "papel": "email",
+      "rotulo": "E-mail",
+      "obrigatoria": true,
+      "autocompletar": "email"
+    },
+    {
+      "id": "p1419490982",
+      "entrada": "1419490982",
+      "tipo": "texto",
+      "rotulo": "Nome Completo",
+      "obrigatoria": true,
+      "papel": "nome",
+      "autocompletar": "name"
+    },
+    {
+      "id": "p1235425542",
+      "entrada": "1235425542",
+      "tipo": "cpf",
+      "rotulo": "CPF",
+      "obrigatoria": true,
+      "ajuda": "Apenas números, como no exemplo: 12345678910",
+      "regraGoogle": {
+        "tipo": 1,
+        "operador": 9
+      },
+      "papel": "cpf"
+    },
+    {
+      "id": "p457637331",
+      "entrada": "457637331",
+      "tipo": "data",
+      "rotulo": "Data de nascimento",
+      "obrigatoria": true,
+      "papel": "nascimento"
+    },
+    {
+      "id": "p829181946",
+      "entrada": "829181946",
+      "tipo": "telefone",
+      "rotulo": "Número de WhatsApp com DDD",
+      "obrigatoria": true,
+      "ajuda": "Apenas números, como no exemplo: 5531988887777",
+      "regraGoogle": {
+        "tipo": 1,
+        "operador": 9
+      },
+      "papel": "whatsapp",
+      "autocompletar": "tel"
+    }
+  ],
+  "naoSuportados": []
+}

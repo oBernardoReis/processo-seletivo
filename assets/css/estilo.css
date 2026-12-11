@@ -535,6 +535,17 @@ textarea.entrada { min-height: 150px; resize: vertical; line-height: 1.55; }
 
 .rascunho { margin-top: 20px; font-size: .875rem; color: var(--texto-suave); text-align: center; }
 
+/* Formulário da comunidade (comunidade.html): texto do Google Forms acima das perguntas e confirmação. */
+.cabecalho-inscricao__descricao p { margin-bottom: .6em; }
+.cabecalho-inscricao .cabecalho-inscricao__nota { margin: 14px 0 0; font-size: .9375rem; }
+.navegacao-formulario--envio { justify-content: flex-end; }
+.campo--aviso h2 { font-size: 1.25rem; margin-bottom: 6px; }
+.campo--aviso p { color: var(--texto-suave); margin-bottom: .5em; }
+select.entrada { appearance: auto; cursor: pointer; }
+.confirmacao { max-width: 520px; margin: 0 auto; color: var(--texto-suave); }
+.confirmacao p { margin-bottom: .75em; }
+.confirmacao a { word-break: break-all; }
+
 /* Telas de estado (antes, encerrado, enviando, sucesso) */
 .tela { text-align: center; padding: 16px 0; }
 .tela__icone {

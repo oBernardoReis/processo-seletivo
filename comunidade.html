@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comunidade no WhatsApp · Processo Seletivo 2027 · IFL Jovem BH</title>
+  <meta name="description" content="Entre na comunidade do IFL Jovem BH no WhatsApp. Por lá sai o link de inscrição do Processo Seletivo 2027.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="IFL Jovem BH">
+  <meta property="og:title" content="Entre na comunidade · Processo Seletivo 2027 · IFL Jovem BH">
+  <meta property="og:description" content="Entre na comunidade do IFL Jovem BH no WhatsApp. Por lá sai o link de inscrição do Processo Seletivo 2027.">
+  <meta property="og:image" content="https://ifljovembh.processoseletivo.iflbrasil.com.br/assets/img/compartilhar.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo do IFL Jovem BH e o texto Processo Seletivo">
+  <meta name="theme-color" content="#162F42">
+  <link rel="icon" type="image/png" href="assets/img/ifl-monograma.png">
+  <link rel="apple-touch-icon" href="assets/img/icone-app.png">
+  <link rel="stylesheet" href="assets/css/estilo.css?v=5">
+  <script src="assets/js/edicao.js?v=5" defer></script>
+  <script src="assets/js/validacao.js?v=4" defer></script>
+  <script src="assets/js/comunidade.js?v=2" defer></script>
+</head>
+<body>
+  <!--
+    Formulário da comunidade do WhatsApp. As perguntas são as do Google Forms da comunidade,
+    copiadas em config/comunidade.json pelo "npm run comunidade". No envio, a planilha repassa as
+    respostas ao próprio Google Forms, que continua mandando a mensagem no WhatsApp.
+    Para voltar a usar só o Google Forms, deixe "comunidadeSite" vazio em config/edicao.json.
+  -->
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container topo__conteudo">
+      <a class="topo__marca" href="./">
+        <img src="assets/img/logo-ifl-jovem-bh.png" alt="IFL Jovem BH: página inicial" width="151" height="46">
+      </a>
+      <div class="topo__acoes">
+        <a class="topo__voltar" href="./">Voltar ao site</a>
+        <a class="topo__instagram" href="https://www.instagram.com/ifljovem.bh/" data-config-href="links.instagram" target="_blank" rel="noopener" aria-label="Instagram do IFL Jovem BH (abre em nova aba)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" class="pagina-inscricao">
+    <div class="fundo-inscricao" aria-hidden="true">
+      <img class="foto-fundo" src="assets/img/fotos/chamada.jpg" alt="" width="1080" height="720" decoding="async">
+    </div>
+    <div class="container container--estreito">
+      <div class="titulo-inscricao">
+        <p class="sobretitulo">IFL Jovem BH</p>
+        <p class="titulo-inscricao__texto">Processo Seletivo <em data-config="edicao">2027</em></p>
+      </div>
+      <div class="cartao-formulario" id="area-comunidade" tabindex="-1">
+        <div class="tela" role="status">
+          <span class="carregando" aria-hidden="true"></span>
+          <p>Carregando o formulário…</p>
+        </div>
+        <noscript>
+          <div class="alerta alerta--erro">
+            <p><strong>Ative o JavaScript para usar este formulário.</strong> Ou preencha pelo <a href="https://docs.google.com/forms/d/e/1FAIpQLSfzUcgHG3Ox6ywrGf97qpJSE4VB7ljg7MfxXUmkM38mudFj-g/viewform">formulário do Google</a>, que leva ao mesmo lugar.</p>
+          </div>
+        </noscript>
+      </div>
+    </div>
+  </main>
+
+  <footer class="rodape rodape--simples">
+    <div class="container">
+      <div class="rodape__base">
+        <span>© <span data-ano-atual>2026</span> IFL Jovem BH</span>
+        <span>
+          <a href="assets/docs/edital-processo-seletivo-ifl-jovem-bh-2027.pdf" data-config-href="links.edital" target="_blank" rel="noopener">Edital</a>
+          ·
+          <a href="privacidade.html" target="_blank" rel="noopener">Aviso de privacidade</a>
+          ·
+          <a href="https://www.instagram.com/ifljovem.bh/" data-config-href="links.instagram" target="_blank" rel="noopener" data-config="links.instagramUsuario">@ifljovem.bh</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ Formulário (título, descrição e perguntas vêm de config/comunidade.json) ============ -->
+  <template id="modelo-formulario-comunidade">
+    <div class="cabecalho-inscricao">
+      <h1 data-titulo></h1>
+      <div class="cabecalho-inscricao__descricao" data-descricao></div>
+      <p class="cabecalho-inscricao__nota">As perguntas com <span class="obrigatorio" aria-hidden="true">*</span> são obrigatórias.</p>
+    </div>
+    <div data-avisos></div>
+    <form data-formulario novalidate>
+      <div data-perguntas></div>
+      <div class="navegacao-formulario navegacao-formulario--envio">
+        <button type="submit" class="botao botao--azul" data-enviar>Enviar</button>
+      </div>
+    </form>
+    <p class="rascunho">Ao enviar, suas respostas vão para a lista da comunidade do IFL Jovem BH, e o WhatsApp informado recebe a mensagem com o link da comunidade. Veja o <a href="privacidade.html" target="_blank" rel="noopener">aviso de privacidade</a>.</p>
+  </template>
+
+  <!-- ============ Enviando ============ -->
+  <template id="modelo-tela-enviando">
+    <div class="tela" role="status">
+      <span class="carregando" aria-hidden="true"></span>
+      <h1 tabindex="-1">Enviando…</h1>
+      <p>Não feche esta página. Leva só alguns segundos.</p>
+    </div>
+  </template>
+
+  <!-- ============ Resposta registrada (a mensagem é a de confirmação do Google Forms) ============ -->
+  <template id="modelo-tela-sucesso">
+    <div class="tela">
+      <div class="tela__icone tela__icone--sucesso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg></div>
+      <h1 tabindex="-1">Resposta enviada!</h1>
+      <div class="confirmacao" data-confirmacao></div>
+      <div class="tela__acoes">
+        <a class="botao botao--dourado" href="#" data-botao-whatsapp target="_blank" rel="noopener" hidden>Entrar na comunidade do WhatsApp<span class="oculto-visualmente"> (abre em nova aba)</span></a>
+        <a class="botao botao--claro" href="./">Voltar ao site</a>
+      </div>
+    </div>
+  </template>
+
+  <!-- ============ Falha no envio ============ -->
+  <template id="modelo-tela-erro-envio">
+    <div class="tela">
+      <div class="tela__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg></div>
+      <h1 tabindex="-1" data-erro-titulo>Não foi possível enviar por aqui</h1>
+      <p data-erro-mensagem></p>
+      <div class="tela__acoes">
+        <a class="botao botao--azul" href="https://docs.google.com/forms/d/e/1FAIpQLSfzUcgHG3Ox6ywrGf97qpJSE4VB7ljg7MfxXUmkM38mudFj-g/viewform" data-config-href="links.comunidadeWhatsapp" target="_blank" rel="noopener">Abrir o formulário do Google<span class="oculto-visualmente"> (abre em nova aba)</span></a>
+        <button type="button" class="botao botao--claro" data-tentar-novamente>Tentar de novo</button>
+      </div>
+    </div>
+  </template>
+
+  <!-- ============ Formulário só no Google Forms (comunidadeSite vazio ou perguntas que o site não mostra) ============ -->
+  <template id="modelo-tela-google">
+    <div class="tela">
+      <h1 tabindex="-1">Abrindo o formulário da comunidade…</h1>
+      <p>O formulário para entrar na comunidade do WhatsApp fica no Google Formulários.</p>
+      <div class="tela__acoes">
+        <a class="botao botao--azul" href="https://docs.google.com/forms/d/e/1FAIpQLSfzUcgHG3Ox6ywrGf97qpJSE4VB7ljg7MfxXUmkM38mudFj-g/viewform" data-config-href="links.comunidadeWhatsapp">Abrir o formulário</a>
+      </div>
+    </div>
+  </template>
+
+  <!-- ============ Falha ao carregar ============ -->
+  <template id="modelo-tela-erro-carregar">
+    <div class="tela">
+      <div class="tela__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg></div>
+      <h1 tabindex="-1">Não foi possível carregar o formulário</h1>
+      <p>Confira sua conexão com a internet e tente de novo, ou preencha pelo formulário do Google, que leva ao mesmo lugar.</p>
+      <div class="tela__acoes">
+        <button type="button" class="botao botao--azul" data-recarregar>Tentar de novo</button>
+        <a class="botao botao--claro" href="https://docs.google.com/forms/d/e/1FAIpQLSfzUcgHG3Ox6ywrGf97qpJSE4VB7ljg7MfxXUmkM38mudFj-g/viewform" data-config-href="links.comunidadeWhatsapp" target="_blank" rel="noopener">Abrir o formulário do Google<span class="oculto-visualmente"> (abre em nova aba)</span></a>
+      </div>
+    </div>
+  </template>
+</body>
+</html>
