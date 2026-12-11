@@ -201,6 +201,7 @@
           "id": "q16",
           "numero": 16,
           "tipo": "escolha",
+          "papel": "comunidade",
           "rotulo": "Você já faz parte da comunidade do IFL Jovem BH no WhatsApp?",
           "obrigatoria": true,
           "opcoes": ["Sim", "Não"],

@@ -18,10 +18,10 @@
   <meta name="theme-color" content="#162F42">
   <link rel="icon" type="image/png" href="assets/img/ifl-monograma.png">
   <link rel="apple-touch-icon" href="assets/img/icone-app.png">
-  <link rel="stylesheet" href="assets/css/estilo.css">
-  <script src="assets/js/edicao.js?v=5" defer></script>
+  <link rel="stylesheet" href="assets/css/estilo.css?v=6">
+  <script src="assets/js/edicao.js?v=6" defer></script>
   <script src="assets/js/validacao.js?v=4" defer></script>
-  <script src="assets/js/formulario.js?v=4" defer></script>
+  <script src="assets/js/formulario.js?v=5" defer></script>
 </head>
 <body>
   <!--
@@ -178,10 +178,15 @@
           </ul>
         </div>
       </div>
+      <!-- Some para quem respondeu "Sim" à pergunta da comunidade (formulario.js, mostrarSucesso). -->
+      <div class="convite-comunidade" data-convite-comunidade data-ocultar-sem="links.comunidade">
+        <h2>Já faz parte da nossa comunidade?</h2>
+        <p>Na comunidade do IFL Jovem BH no WhatsApp você acompanha todo o Processo Seletivo e fica sabendo dos nossos eventos e oportunidades.</p>
+        <a class="botao botao--dourado" href="#" data-config-href="links.comunidade" data-nova-aba target="_blank" rel="noopener">Entrar na comunidade<span class="oculto-visualmente"> (abre em nova aba)</span></a>
+      </div>
       <p class="tela__dica">Tire um print desta tela para guardar o número da inscrição.</p>
       <div class="tela__acoes">
         <a class="botao botao--azul" href="https://www.instagram.com/ifljovem.bh/" data-config-href="links.instagram" target="_blank" rel="noopener">Seguir <span data-config="links.instagramUsuario"></span></a>
-        <a class="botao botao--claro" href="#" data-config-href="links.comunidade" data-ocultar-vazio target="_blank" rel="noopener">Entrar na comunidade do WhatsApp</a>
         <a class="botao botao--claro" href="./">Voltar ao site</a>
       </div>
     </div>

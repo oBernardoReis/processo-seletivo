@@ -714,3 +714,13 @@ html:has(.barra-inscricao:not([hidden])) { scroll-padding-top: calc(var(--altura
 /* Chamada final: nota abaixo do botão. */
 .chamada .chamada__nota { margin: 18px auto 0; font-size: .9375rem; }
 .chamada__nota a { color: var(--dourado-claro); }
+
+/* Convite para a comunidade: cartão azul na tela de inscrição recebida e aviso no formulário da comunidade. */
+.convite-comunidade {
+  max-width: 520px; margin: 22px auto 0; padding: 22px 24px; border-radius: var(--raio-pequeno);
+  background: var(--azul); color: var(--branco); text-align: left;
+}
+.tela .convite-comunidade h2 { margin: 0 0 6px; font-size: 1.1875rem; color: var(--branco); }
+.convite-comunidade p { margin: 0 0 16px; color: rgba(255, 255, 255, .85); }
+.cabecalho-inscricao .alerta { margin: 18px 0 0; }
+.cabecalho-inscricao .alerta p { color: var(--texto); }

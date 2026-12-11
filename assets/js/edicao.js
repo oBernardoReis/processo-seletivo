@@ -44,7 +44,8 @@
   /*
    * Os botões "Entrar na comunidade" (data-config-href="links.comunidade") abrem o formulário
    * da comunidade no site (links.comunidadeSite) ou, se ele estiver vazio, o Google Forms
-   * (links.comunidadeWhatsapp).
+   * (links.comunidadeWhatsapp). A página do site abre na mesma aba, menos nos botões marcados
+   * com data-nova-aba (como o da tela de inscrição recebida, que não pode sumir).
    */
   function prepararEdicao(edicao) {
     var links = edicao.links || (edicao.links = {});
@@ -219,7 +220,8 @@
         return;
       }
       elemento.setAttribute('href', valor);
-      if (caminho === 'links.comunidade' && !/^[a-z][a-z0-9+.-]*:/i.test(valor)) abrirNaMesmaAba(elemento);
+      if (caminho === 'links.comunidade' && !elemento.hasAttribute('data-nova-aba') &&
+        !/^[a-z][a-z0-9+.-]*:/i.test(valor)) abrirNaMesmaAba(elemento);
     });
     raiz.querySelectorAll('[data-ocultar-sem]').forEach(function (elemento) {
       var valor = obter(edicao, elemento.getAttribute('data-ocultar-sem'));

@@ -1339,6 +1339,9 @@
     mostrarModelo('modelo-tela-sucesso', true);
     area.querySelector('[data-sucesso-nome]').textContent = primeiroNome(resposta.nome || nomeInformado) || 'candidato';
     area.querySelector('[data-sucesso-numero]').textContent = resposta.numero;
+    var convite = area.querySelector('[data-convite-comunidade]');
+    var naComunidade = dados.respostas[(estado.porPapel.comunidade || {}).id];
+    if (convite && /^sim\b/i.test(String(naComunidade || '').trim())) convite.remove();
     var aviso = area.querySelector('[data-sucesso-email]');
     if (resposta.simulado) {
       aviso.textContent = 'Prévia: nada foi gravado. Com a planilha conectada, aqui aparece o número real e o candidato recebe um e-mail de confirmação.';
