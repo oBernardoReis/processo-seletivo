@@ -558,6 +558,7 @@ select.entrada { appearance: auto; cursor: pointer; }
 .tela > p { color: var(--texto-suave); max-width: 520px; margin-left: auto; margin-right: auto; }
 .tela .contagem { max-width: 440px; margin: 26px auto; }
 .tela__acoes { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
+.tela__acoes--secundarias { margin-top: 12px; }
 .tela__lista { text-align: left; max-width: 520px; margin: 26px auto 0; }
 
 .numero-inscricao,
