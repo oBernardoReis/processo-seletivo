@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://www.facebook.com; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Comunidade no WhatsApp · Processo Seletivo 2027 · IFL Jovem BH</title>
   <meta name="description" content="Entre na comunidade do IFL Jovem BH no WhatsApp. Por lá sai o link de inscrição do Processo Seletivo 2027.">
@@ -20,8 +20,9 @@
   <link rel="apple-touch-icon" href="assets/img/icone-app.png">
   <link rel="stylesheet" href="assets/css/estilo.css?v=6">
   <script src="assets/js/edicao.js?v=6" defer></script>
+  <script src="assets/js/pixel-meta-formulario.js?v=1" async></script>
   <script src="assets/js/validacao.js?v=4" defer></script>
-  <script src="assets/js/comunidade.js?v=2" defer></script>
+  <script src="assets/js/comunidade.js?v=3" defer></script>
 </head>
 <body>
   <!--
@@ -29,6 +30,8 @@
     copiadas em config/comunidade.json pelo "npm run comunidade". No envio, a planilha repassa as
     respostas ao próprio Google Forms, que continua mandando a mensagem no WhatsApp.
     Para voltar a usar só o Google Forms, deixe "comunidadeSite" vazio em config/edicao.json.
+    O pixel da Meta não entra aqui: assets/js/pixel-meta-formulario.js só avisa a Meta da visita e
+    do envio confirmado (evento "Lead PS"), sem as respostas.
   -->
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 

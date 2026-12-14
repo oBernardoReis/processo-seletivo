@@ -508,6 +508,7 @@
       setTimeout(function () {
         resolver({
           ok: true,
+          previa: true,
           confirmacao: 'Prévia: nada foi enviado. Com a planilha ligada, aqui aparece a mensagem de confirmação do Google Forms, com o link da comunidade.'
         });
       }, 1200);
@@ -515,7 +516,10 @@
   }
 
   function tratarResposta(resposta) {
-    if (resposta && resposta.ok) return mostrarSucesso(resposta.confirmacao);
+    if (resposta && resposta.ok) {
+      if (!resposta.previa) avisarMetaDoEnvio();
+      return mostrarSucesso(resposta.confirmacao);
+    }
     var codigo = resposta && resposta.codigo;
     var mensagem = (resposta && resposta.mensagem) || 'Algo deu errado no envio.';
     if (codigo === 'VALIDACAO') {
@@ -552,6 +556,20 @@
       voltarAoFormulario();
       enviar();
     });
+  }
+
+  /*
+   * Conversão "Lead PS" do pixel da Meta (assets/js/pixel-meta-formulario.js), só quando a planilha
+   * confirma o envio. A Meta recebe apenas o aviso de que houve um envio, sem as respostas.
+   */
+  function avisarMetaDoEnvio() {
+    var pixel = window.IFLPixelMeta;
+    if (!pixel || typeof pixel.envioConfirmado !== 'function') return;
+    try {
+      pixel.envioConfirmado();
+    } catch (erro) {
+      /* O envio já deu certo: uma falha na medição não pode atrapalhar a confirmação. */
+    }
   }
 
   /* Mostra a mensagem de confirmação do Google Forms; o link da comunidade vira um botão. */
