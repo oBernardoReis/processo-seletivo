@@ -1175,6 +1175,7 @@
       chaveTeste: estado.chaveTeste || '',
       respostas: respostas,
       comprovante: anexo ? { nome: anexo.nome, tipo: anexo.tipo, tamanho: anexo.tamanho, conteudo: anexo.base64 } : null,
+      origem: window.IFLOrigem ? window.IFLOrigem.ler() : null,
       website: estado.el.armadilha ? estado.el.armadilha.value : '',
       segundosPreenchendo: Math.round((Date.now() - (estado.iniciadoEm || Date.now())) / 1000)
     };
@@ -1287,7 +1288,7 @@
 
   function tratarResposta(resposta, dados) {
     if (resposta && resposta.ok) {
-      if (!resposta.simulado && !resposta.teste) avisarMetaDoEnvio();
+      if (!resposta.simulado && !resposta.teste) avisarMedicaoDoEnvio();
       return mostrarSucesso(resposta, dados);
     }
     var codigo = resposta && resposta.codigo;
@@ -1321,17 +1322,21 @@
   }
 
   /*
-   * Conversão "Lead PS" do pixel da Meta (assets/js/pixel-meta-formulario.js), só quando a planilha
-   * confirma a inscrição. A Meta recebe apenas o aviso de que houve um envio, sem as respostas.
+   * Só quando a planilha confirma a inscrição: conversão "Lead PS" do pixel da Meta
+   * (assets/js/pixel-meta-formulario.js) e evento "inscricao_concluida" do Google Analytics
+   * (assets/js/analytics-formulario.js). Eles recebem apenas o aviso de que houve um envio, sem as respostas.
    */
-  function avisarMetaDoEnvio() {
-    var pixel = window.IFLPixelMeta;
-    if (!pixel || typeof pixel.envioConfirmado !== 'function') return;
-    try {
-      pixel.envioConfirmado();
-    } catch (erro) {
-      /* A inscrição já deu certo: uma falha na medição não pode atrapalhar a confirmação. */
-    }
+  function avisarMedicaoDoEnvio() {
+    [
+      function () { if (window.IFLPixelMeta) window.IFLPixelMeta.envioConfirmado(); },
+      function () { if (window.IFLAnalytics) window.IFLAnalytics.inscricaoConcluida(); }
+    ].forEach(function (avisar) {
+      try {
+        avisar();
+      } catch (erro) {
+        /* A inscrição já deu certo: uma falha na medição não pode atrapalhar a confirmação. */
+      }
+    });
   }
 
   function mostrarFalha(titulo, mensagem) {
