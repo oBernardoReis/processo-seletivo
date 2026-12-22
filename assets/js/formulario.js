@@ -697,6 +697,10 @@
     var mensagem = pergunta.tipo === 'arquivo'
       ? validarArquivoAtual(pergunta)
       : V.validarResposta(pergunta, estado.respostas[pergunta.id], contexto);
+    /* Sem a função, o navegador ainda tem o validacao.js antigo guardado: segue sem cobrar o sobrenome. */
+    if (!mensagem && pergunta.papel === 'indicacao' && V.erroNaIndicacao) {
+      mensagem = V.erroNaIndicacao(estado.respostas[pergunta.id]);
+    }
     if (mostrar) {
       if (mensagem) mostrarErro(pergunta.id, mensagem);
       else limparErro(pergunta.id);

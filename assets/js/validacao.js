@@ -279,6 +279,109 @@
     return '';
   }
 
+  /* ---------------- Quem indicou ---------------- */
+
+  function conjunto(texto) {
+    return texto.split(' ').reduce(function (mapa, palavra) {
+      mapa[palavra] = true;
+      return mapa;
+    }, {});
+  }
+
+  /*
+   * Palavras que, sozinhas, indicam que não houve indicação de uma pessoa
+   * ("Não", "Ninguém, vim pelo Instagram", "Não se aplica"...). Se a resposta tiver
+   * qualquer outra palavra, ela é tratada como nome: na planilha, vai para Indicações Gerais
+   * (apps-script/Roteamento.js). Por isso a lista não tem palavras como "amigo" ou "mãe":
+   * quem foi indicado por um amigo foi indicado por alguém de fora da diretoria.
+   */
+  var PALAVRAS_SEM_INDICACAO = conjunto(
+    'nao n na nd nda sem nenhum nenhuma ninguem nada nulo null none no nope vazio ' +
+    'indicacao indicacoes indicado indicada indicou indicaram recebi tive tenho teve houve possuo ha aplica ' +
+    'fui foi me mim eu se por pela pelo pelas pelos de da do das dos um uma o a os as e ou em no nos nas num numa com ' +
+    'sobre atraves ja nunca ainda apenas so somente x xx xxx ok s sim conta propria proprio minha meu vontade interesse ' +
+    'sei lembro recordo prefiro informar dizer responder quero quis decidi interessei mesmo mesma ' +
+    'instagram insta ig linkedin whatsapp whats zap wpp telegram site internet google facebook face tiktok youtube twitter ' +
+    'email mail redes rede sociais social perfil pagina ifl jovem bh belo horizonte experience evento eventos palestra ' +
+    'escola faculdade universidade colegio comunidade grupo anuncio propaganda divulgacao panfleto cartaz ' +
+    'post posts publicacao story stories pesquisa pesquisei vi vim veio achei encontrei soube descobri sabendo fiquei ' +
+    'conheci conheco procurei acompanho sigo seguidor seguidora sozinho sozinha'
+  );
+
+  /* Quem começa assim está dizendo que não houve indicação ou que não sabe o nome. */
+  var NEGATIVAS = conjunto('nao n nenhum nenhuma ninguem sem nunca nada');
+
+  /* Também não são nome, mas falam de alguém: em "Professor Carlos" e "O Carlos me falou", o nome é só "Carlos". */
+  var PALAVRAS_SEM_NOME = conjunto(
+    'que quem ele ela amigo amiga amigos amigas colega colegas professor professora prof dr dra sr sra seu dona ' +
+    'diretor diretora presidente associado associada membro ex conselheiro conselheira ' +
+    'falou contou disse chamou convidou apresentou recomendou comentou mandou passou para pra processo seletivo ' +
+    'mais mas tambem entre outro outra outros outras'
+  );
+
+  /* Ligam o nome ao sobrenome, como em "Maria da Silva". */
+  var LIGACOES = conjunto('de da do das dos');
+
+  /* "Júlia D'Ávila" vira "julia d'avila". */
+  function semAcento(texto) {
+    return String(texto == null ? '' : texto).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function palavrasDe(texto) {
+    return semAcento(texto).match(/[a-z]+/g) || [];
+  }
+
+  /* Resposta em branco, ou só com palavras que não são nome. */
+  function semIndicacao(texto) {
+    return palavrasDe(texto).every(function (palavra) { return PALAVRAS_SEM_INDICACAO[palavra] === true; });
+  }
+
+  function podeSerNome(palavra, indice, palavras, conhecidos) {
+    if (conhecidos && conhecidos[palavra] === true) return true;
+    if (palavra === 'belo') return palavras[indice + 1] !== 'horizonte'; /* "Belo" também é sobrenome */
+    if (palavras[indice - 1] === 'meu' || palavras[indice - 1] === 'minha') return false; /* "minha prima" */
+    return PALAVRAS_SEM_INDICACAO[palavra] !== true && PALAVRAS_SEM_NOME[palavra] !== true;
+  }
+
+  /*
+   * As pessoas citadas numa resposta, cada uma com as palavras do nome dela, sem "de", "da" e iniciais:
+   * "Fui indicada pela Maria da Silva e pelo João" vira [["maria", "silva"], ["joao"]].
+   * Separam uma pessoa da outra: vírgula, quebra de linha, "e" e as palavras que não são nome.
+   * "conhecidos" (opcional) marca palavras que são nome mesmo estando nas listas acima.
+   */
+  function nomesCitados(texto, conhecidos) {
+    var pessoas = [];
+    semAcento(texto)
+      .replace(/[^\S\r\n]+/g, ' ')
+      .replace(/([a-z]{3})\./g, '$1,') /* ponto final separa; o de "J. Silva" e "Dr. João", não */
+      .split(/[^a-z .'’`´-]+| - | e /)
+      .forEach(function (trecho) {
+        var nome = [];
+        palavrasDe(trecho).forEach(function (palavra, indice, palavras) {
+          if (palavra.length === 1 || LIGACOES[palavra] === true) return;
+          if (podeSerNome(palavra, indice, palavras, conhecidos)) {
+            nome.push(palavra);
+          } else if (nome.length) {
+            pessoas.push(nome);
+            nome = [];
+          }
+        });
+        if (nome.length) pessoas.push(nome);
+      });
+    return pessoas;
+  }
+
+  /*
+   * O formulário pede o nome completo de quem indicou: ao menos uma das pessoas citadas precisa
+   * ter nome e sobrenome. Só o site cobra isso, enquanto a pessoa preenche (formulario.js). A
+   * planilha aceita a resposta como vier e usa o sobrenome para escolher a aba.
+   */
+  function erroNaIndicacao(texto) {
+    if (semIndicacao(texto) || NEGATIVAS[palavrasDe(texto)[0]] === true) return '';
+    var completo = nomesCitados(texto).some(function (nome) { return nome.length > 1; });
+    return completo ? '' : 'Informe o nome e o sobrenome de quem indicou você. Se não houve indicação, deixe em branco.';
+  }
+
   /* ---------------- Validação de uma resposta ---------------- */
 
   /*
@@ -438,6 +541,9 @@
     perguntaRespondivel: perguntaRespondivel,
     listaDeEscolhas: listaDeEscolhas,
     validarResposta: validarResposta,
+    semIndicacao: semIndicacao,
+    nomesCitados: nomesCitados,
+    erroNaIndicacao: erroNaIndicacao,
     normalizarResposta: normalizarResposta,
     extensaoAceita: extensaoAceita,
     validarArquivo: validarArquivo,
