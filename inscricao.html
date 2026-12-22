@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://www.facebook.com; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inscrição · Processo Seletivo 2027 · IFL Jovem BH</title>
   <meta name="description" content="Formulário de inscrição do Processo Seletivo 2027 do IFL Jovem BH.">
@@ -20,14 +20,17 @@
   <link rel="apple-touch-icon" href="assets/img/icone-app.png">
   <link rel="stylesheet" href="assets/css/estilo.css?v=6">
   <script src="assets/js/edicao.js?v=6" defer></script>
+  <script src="assets/js/pixel-meta-formulario.js?v=1" async></script>
   <script src="assets/js/validacao.js?v=4" defer></script>
-  <script src="assets/js/formulario.js?v=5" defer></script>
+  <script src="assets/js/formulario.js?v=6" defer></script>
 </head>
 <body>
   <!--
     Página de inscrição. As perguntas vêm de config/formulario.json e as datas de
     config/edicao.json. Os textos das telas (antes da abertura, encerrado, envio e
     confirmação) ficam nos modelos <template> no fim desta página.
+    O pixel da Meta não entra aqui: assets/js/pixel-meta-formulario.js só avisa a Meta da visita e
+    da inscrição confirmada (evento "Lead PS"), sem as respostas.
   -->
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 

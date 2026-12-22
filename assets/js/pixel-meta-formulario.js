@@ -1,14 +1,15 @@
 /*
  * IFL Jovem BH · Processo Seletivo
- * Pixel da Meta na página do formulário da comunidade (comunidade.html): só a visita e o envio.
+ * Pixel da Meta nas páginas com formulário (inscricao.html e comunidade.html): só a visita e o envio.
  *
- * Esta página não carrega o código da Meta (o fbevents.js de assets/js/pixel-meta.js). Na Meta, o
+ * Essas páginas não carregam o código da Meta (o fbevents.js de assets/js/pixel-meta.js). Na Meta, o
  * pixel está com a correspondência avançada automática ligada: o código dela leria os campos da
  * página e mandaria à Meta o e-mail, o nome e o telefone de quem preenche. Em vez dele, este
  * arquivo avisa a Meta por uma imagem, como o <noscript> das outras páginas, de duas coisas:
  *   - a visita (PageView), quando a página abre;
  *   - a conversão EVENTO_ENVIO, quando a planilha confirma o envio do formulário
- *     (comunidade.js chama window.IFLPixelMeta.envioConfirmado()).
+ *     (formulario.js e comunidade.js chamam window.IFLPixelMeta.envioConfirmado()).
+ * O evento é o mesmo nos dois formulários: na Meta, o endereço da página diz qual deles foi enviado.
  * Junto vão só o endereço da página, sem o que vem depois do "?", e os identificadores que o
  * pixel gravou nas outras páginas (cookies _fbp e _fbc), para a Meta ligar o envio ao anúncio.
  * Nenhuma resposta do formulário vai junto.
