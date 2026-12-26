@@ -24,13 +24,14 @@
   <script src="assets/js/pixel-meta-formulario.js?v=1" async></script>
   <script src="assets/js/analytics-formulario.js?v=1" defer></script>
   <script src="assets/js/validacao.js?v=5" defer></script>
-  <script src="assets/js/comunidade.js?v=3" defer></script>
+  <script src="assets/js/comunidade.js?v=4" defer></script>
 </head>
 <body>
   <!--
     Formulário da comunidade do WhatsApp. As perguntas são as do Google Forms da comunidade,
     copiadas em config/comunidade.json pelo "npm run comunidade". No envio, a planilha repassa as
-    respostas ao próprio Google Forms, que continua mandando a mensagem no WhatsApp.
+    respostas ao próprio Google Forms, que continua mandando a mensagem no WhatsApp. Se o Google
+    Forms estiver fechado, a planilha guarda a resposta e entrega depois.
     Para voltar a usar só o Google Forms, deixe "comunidadeSite" vazio em config/edicao.json.
     O pixel da Meta não entra aqui: assets/js/pixel-meta-formulario.js só avisa a Meta da visita e
     do envio confirmado (evento "Lead PS"), sem as respostas.
@@ -117,7 +118,7 @@
     <div class="tela" role="status">
       <span class="carregando" aria-hidden="true"></span>
       <h1 tabindex="-1">Enviando…</h1>
-      <p>Não feche esta página. Leva só alguns segundos.</p>
+      <p data-texto-enviando>Não feche esta página. Leva só alguns segundos.</p>
     </div>
   </template>
 

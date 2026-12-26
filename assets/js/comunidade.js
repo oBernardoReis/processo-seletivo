@@ -7,10 +7,15 @@
    a automação do Google Forms manda a mensagem no WhatsApp, como se a pessoa
    tivesse preenchido lá. A mensagem de confirmação também é a do Google Forms.
 
-   Se o envio por aqui não der certo, a página oferece o Google Forms
-   (links.comunidadeWhatsapp em config/edicao.json). Para voltar a usar só o
-   Google Forms, deixe links.comunidadeSite vazio: os botões do site voltam a
-   abrir o Google Forms e esta página passa a encaminhar para ele.
+   Se o Google Forms estiver fechado, a planilha guarda a resposta e a entrega
+   depois: a pessoa vê a mesma confirmação. Numa falha passageira (conexão, Google
+   ou planilha), a página tenta de novo sozinha. Só se nada der certo ela mostra
+   um erro, com o link do Google Forms (links.comunidadeWhatsapp em
+   config/edicao.json).
+
+   Para voltar a usar só o Google Forms, deixe links.comunidadeSite vazio: os
+   botões do site voltam a abrir o Google Forms e esta página passa a encaminhar
+   para ele.
    ===================================================================== */
 (function () {
   'use strict';
@@ -20,6 +25,12 @@
 
   var VALOR_OUTRO = '__outro__';
   var TEMPO_LIMITE_ENVIO = 60000;
+  /* Esperas entre uma tentativa e outra. Fila: a planilha pediu um tempo (muitos envios, ou o anterior ainda em andamento). */
+  var ESPERAS_FALHA = [2000, 5000, 12000, 20000];
+  var ESPERAS_FILA = [15000, 25000, 40000];
+  var ESPERAS_POR_CODIGO = { ERRO_INTERNO: ESPERAS_FALHA, GOOGLE_FORMS: ESPERAS_FALHA, LIMITE: ESPERAS_FILA, OCUPADO: ESPERAS_FILA };
+  var TEMPO_TOTAL_TENTATIVAS = 150000;
+  var ESPERA_CONFERENCIA = 1500;
   /* CPF e WhatsApp: o Google Forms pede "apenas números"; o campo tira o resto enquanto a pessoa digita. */
   var SO_NUMEROS = { cpf: 11, telefone: 13 };
   var ATRIBUTOS_POR_TIPO = {
@@ -143,6 +154,7 @@
         var perguntas = estado.copia.perguntas || [];
         if (!links.comunidadeSite || !perguntas.length || (estado.copia.naoSuportados || []).length) return irParaGoogleForms();
         mostrarFormulario();
+        setTimeout(pedirConferencia, ESPERA_CONFERENCIA);
       })
       .catch(function (erro) {
         if (window.console) window.console.error(erro);
@@ -157,6 +169,17 @@
     mostrarModelo('modelo-tela-google', true);
     var destino = (estado.edicao.links || {}).comunidadeWhatsapp;
     if (destino) window.location.replace(destino);
+  }
+
+  /*
+   * A cada visita, a planilha confere se o Google Forms está aberto: se não estiver, avisa a
+   * diretoria antes mesmo de alguém enviar; se voltou, entrega o que ficou guardado. A página não
+   * espera a resposta nem mostra nada.
+   */
+  function pedirConferencia() {
+    var url = estado.edicao.api && estado.edicao.api.url;
+    if (!url) return;
+    fetch(url + (url.indexOf('?') === -1 ? '?' : '&') + 'acao=comunidade', { cache: 'no-store' }).catch(function () { /* fica para a próxima visita */ });
   }
 
   /* =================================================================
@@ -459,11 +482,12 @@
       tipo: 'comunidade',
       assinatura: estado.copia.assinatura,
       idEnvio: estado.idEnvio,
+      chaveTeste: IFL.chaveTeste(),
       respostas: lerRespostas()
     };
     estado.enviando = true;
     mostrarTela('modelo-tela-enviando');
-    var envio = estado.edicao.api && estado.edicao.api.url ? enviarParaPlanilha(dados) : simularEnvio();
+    var envio = estado.edicao.api && estado.edicao.api.url ? enviarComInsistencia(dados) : simularEnvio();
     envio
       .then(function (resposta) {
         estado.enviando = false;
@@ -476,6 +500,39 @@
           'A conexão falhou ou demorou demais. Toque em "Tentar de novo": se a resposta já tiver chegado, ela não é enviada duas vezes. ' +
           'Se preferir, preencha pelo formulário do Google.');
       });
+  }
+
+  /*
+   * Numa falha passageira, espera um pouco e tenta de novo, com a tela "Enviando…" aberta. O idEnvio
+   * é o mesmo em todas as tentativas: se uma delas já tiver chegado, a planilha não repete o envio.
+   */
+  function enviarComInsistencia(dados) {
+    var inicio = Date.now();
+    var tentativas = 0;
+
+    function tentar() {
+      return enviarParaPlanilha(dados).then(function (resposta) {
+        var esperas = resposta && !resposta.ok && ESPERAS_POR_CODIGO[resposta.codigo];
+        return esperas ? insistir(esperas, function () { return resposta; }) : resposta;
+      }, function (erro) {
+        return insistir(ESPERAS_FALHA, function () { throw erro; });
+      });
+    }
+
+    function insistir(esperas, desistir) {
+      var espera = esperas[tentativas];
+      if (!espera || Date.now() - inicio + espera > TEMPO_TOTAL_TENTATIVAS) return desistir();
+      tentativas += 1;
+      avisarDemora();
+      return new Promise(function (resolver) { setTimeout(resolver, espera); }).then(tentar);
+    }
+
+    return tentar();
+  }
+
+  function avisarDemora() {
+    var texto = estado.el.tela && estado.el.tela.querySelector('[data-texto-enviando]');
+    if (texto) texto.textContent = 'Está demorando mais que o normal. Continuamos tentando: não feche esta página.';
   }
 
   function enviarParaPlanilha(dados) {
@@ -517,12 +574,11 @@
 
   function tratarResposta(resposta) {
     if (resposta && resposta.ok) {
-      if (!resposta.previa) avisarMetaDoEnvio();
+      if (!resposta.previa && !resposta.teste) avisarMetaDoEnvio();
       return mostrarSucesso(resposta.confirmacao);
     }
-    var codigo = resposta && resposta.codigo;
     var mensagem = (resposta && resposta.mensagem) || 'Algo deu errado no envio.';
-    if (codigo === 'VALIDACAO') {
+    if (resposta && resposta.codigo === 'VALIDACAO') {
       voltarAoFormulario();
       var campos = resposta.campos || {};
       var primeiro = null;
@@ -539,20 +595,14 @@
       else rolarPara(area);
       return;
     }
-    /* Perguntas mudadas no Google Forms: tentar de novo pelo site não adianta. */
-    mostrarFalha('Não foi possível enviar por aqui', mensagem, codigo !== 'FORMULARIO_MUDOU');
+    mostrarFalha('Não foi possível enviar por aqui', mensagem);
   }
 
-  function mostrarFalha(titulo, mensagem, podeTentarDeNovo) {
+  function mostrarFalha(titulo, mensagem) {
     var tela = mostrarTela('modelo-tela-erro-envio');
     tela.querySelector('[data-erro-titulo]').textContent = titulo;
     tela.querySelector('[data-erro-mensagem]').textContent = mensagem;
-    var botao = tela.querySelector('[data-tentar-novamente]');
-    if (podeTentarDeNovo === false) {
-      botao.remove();
-      return;
-    }
-    botao.addEventListener('click', function () {
+    tela.querySelector('[data-tentar-novamente]').addEventListener('click', function () {
       voltarAoFormulario();
       enviar();
     });
